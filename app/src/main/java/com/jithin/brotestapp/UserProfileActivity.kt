@@ -35,9 +35,13 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +56,7 @@ import androidx.compose.ui.unit.sp
 import com.jithin.brotestapp.ui.theme.BTAColorSecondaryText
 import com.jithin.brotestapp.ui.theme.BroTestAppTheme
 import com.jithin.brotestapp.ui.theme.Purple40
+import kotlinx.coroutines.launch
 
 class UserProfileActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,6 +79,29 @@ class UserProfileActivity : ComponentActivity() {
 
 @Composable
 fun UserProfileScreenView() {
+
+    val scope = rememberCoroutineScope()
+
+    // Side effects
+
+    LaunchedEffect(Unit) {
+        scope.launch {
+            // API call here
+            BroLogger.printLog("LaunchedEffect executed")
+        }
+    }
+
+    SideEffect {
+        // For every composition
+        BroLogger.printLog("SideEffect executed")
+    }
+
+    DisposableEffect(Unit) {
+        BroLogger.printLog("DisposableEffect executed")
+        onDispose {
+            BroLogger.printLog("onDispose executed")
+        }
+    }
 
     var fullName by remember { mutableStateOf("") }
 
