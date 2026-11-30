@@ -40,6 +40,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -50,6 +51,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -71,7 +74,8 @@ class UserProfileActivity : ComponentActivity() {
                         .fillMaxSize()
                         .padding(innerPadding)
                     ) {
-                        UserProfileScreenView()
+//                        UserProfileScreenView()
+                        MyViewTest()
                     }
                 }
             }
@@ -121,14 +125,6 @@ fun UserProfileScreenView() {
             fontWeight = FontWeight.Bold,
             )
         Spacer(modifier = Modifier.height(16.dp))
-
-        MyComposeFun1(
-            content = { Box(
-                modifier = Modifier
-                    .size(100.dp)
-                    .background(Color.Blue)
-            ) }
-        )
 
         CircularProfileIcon()
 
@@ -245,6 +241,44 @@ fun UserProfileScreenView() {
     }
 }
 
+@Preview(showBackground = true)
+@Composable
+fun UserProfileScreenViewPreview() {
+    BroTestAppTheme {
+        UserProfileScreenView()
+    }
+}
+
+@Composable
+fun MyViewTest(k: Int = 0) {
+    var count = remember(k) { mutableStateListOf(1, 2, 3) }
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Gray)
+    ) {
+
+        Text("Count: ${count.joinToString { e -> "$e, " }}")
+
+        Button(onClick = {
+            count.add(count.last() + 1)
+            BroLogger.printLog("My count: ${count.joinToString { e -> "$e, " }}")
+        }) {
+            Text("Increment")
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MyViewTestPreview() {
+    BroTestAppTheme {
+        MyViewTest()
+    }
+}
+
 @Composable
 fun ProfileTextField(value: String, label: String, onValueChange: (String) -> Unit = {}) {
     OutlinedTextField(
@@ -263,7 +297,7 @@ fun RoundedButton(text: String, onClick: () -> Unit = {}, modifier: Modifier) {
         modifier = modifier
             .clip(shape = RoundedCornerShape(30.dp))
             .background(color = BTAColorSecondaryText)
-            .clickable{onClick()},
+            .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -288,14 +322,6 @@ fun CircularProfileIcon() {
             contentDescription = "Profile Photo",
             modifier = Modifier.size(48.dp)
             )
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun UserProfileScreenViewPreview() {
-    BroTestAppTheme {
-        UserProfileScreenView()
     }
 }
 
