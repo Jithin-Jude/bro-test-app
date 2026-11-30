@@ -5,7 +5,6 @@ import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -21,9 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Mail
 import androidx.compose.material.icons.filled.MailOutline
 import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material.icons.outlined.AccountCircle
@@ -39,20 +36,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Paint
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -75,7 +68,7 @@ class UserProfileActivity : ComponentActivity() {
                         .padding(innerPadding)
                     ) {
 //                        UserProfileScreenView()
-                        MyViewTest()
+                        MyRecompositionTest()
                     }
                 }
             }
@@ -250,32 +243,36 @@ fun UserProfileScreenViewPreview() {
 }
 
 @Composable
-fun MyViewTest(k: Int = 0) {
-    var count = remember(k) { mutableStateListOf(1, 2, 3) }
+fun MyRecompositionTest() {
+    var count by remember {
+        mutableIntStateOf(0)
+    }
 
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Gray)
-    ) {
+    BroLogger.printLog("Parent executed")
 
-        Text("Count: ${count.joinToString { e -> "$e, " }}")
+    Column {
+        CounterText(count)
 
         Button(onClick = {
-            count.add(count.last() + 1)
-            BroLogger.printLog("My count: ${count.joinToString { e -> "$e, " }}")
+            count++
         }) {
             Text("Increment")
         }
     }
 }
 
+@Composable
+fun CounterText(count: Int) {
+    BroLogger.printLog("CounterText executed")
+
+    Text("Count: ${count}")
+}
+
 @Preview(showBackground = true)
 @Composable
-fun MyViewTestPreview() {
+fun MyRecompositionTestPreview() {
     BroTestAppTheme {
-        MyViewTest()
+        MyRecompositionTest()
     }
 }
 
