@@ -42,6 +42,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -243,20 +244,30 @@ fun UserProfileScreenViewPreview() {
 }
 
 @Composable
-fun MyRecompositionTest() {
-    var count by remember {
+fun MyRecompositionTest(k: Int = 0, l: Int = 0) {
+    var count by rememberSaveable(k, l) {
         mutableIntStateOf(0)
     }
 
     BroLogger.printLog("Parent executed")
 
-    Column {
-        CounterText(count)
-
-        Button(onClick = {
+    MyCounter(
+        count = count,
+        onIncrement = {
             count++
-        }) {
-            Text("Increment")
+        }
+    )
+}
+
+// State Hoisting
+@Composable
+fun MyCounter(count: Int, onIncrement: () -> Unit) {
+    Column() {
+        Text("Count: $count")
+        Button(
+            onClick = onIncrement
+        ) {
+            Text("Add Count")
         }
     }
 }
