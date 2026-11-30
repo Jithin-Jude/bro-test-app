@@ -20,6 +20,11 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/myCompose"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"/>
+
     <include layout="@layout/content_my_xml" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton

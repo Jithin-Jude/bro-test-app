@@ -1,6 +1,7 @@
 package com.jithin.brotestapp
 
 import android.os.Bundle
+import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -53,6 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import com.jithin.brotestapp.ui.theme.BTAColorSecondaryText
 import com.jithin.brotestapp.ui.theme.BroTestAppTheme
 import com.jithin.brotestapp.ui.theme.Purple40
@@ -119,6 +121,14 @@ fun UserProfileScreenView() {
             fontWeight = FontWeight.Bold,
             )
         Spacer(modifier = Modifier.height(16.dp))
+
+        MyComposeFun1(
+            content = { Box(
+                modifier = Modifier
+                    .size(100.dp)
+                    .background(Color.Blue)
+            ) }
+        )
 
         CircularProfileIcon()
 
@@ -286,5 +296,21 @@ fun CircularProfileIcon() {
 fun UserProfileScreenViewPreview() {
     BroTestAppTheme {
         UserProfileScreenView()
+    }
+}
+
+// SLOT API
+@Composable
+fun MyComposeFun1(content: @Composable () -> Unit) {
+    Column() {
+        content()
+        content()
+        AndroidView(
+            factory = { context ->
+                TextView(context).apply {
+                    text = "Hello"
+                }
+            }
+        )
     }
 }
