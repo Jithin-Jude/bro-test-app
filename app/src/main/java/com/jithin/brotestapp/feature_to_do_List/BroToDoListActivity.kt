@@ -105,49 +105,18 @@ fun ToDoListScreenView(broToDoListViewModel: BroToDoListViewModel) {
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(toDoList, key = {todo -> todo.id}) { todo ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    broToDoListViewModel.updateToDoCompletionStatus(todo.id, !todo.isCompleted)
-                                }
-                                .padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Checkbox(
-                                checked = todo.isCompleted,
-                                onCheckedChange = { isChecked ->
-                                    broToDoListViewModel.updateToDoCompletionStatus(todo.id, isChecked)
-                                }
-                            )
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Text(
-                                text = todo.task,
-                                style = MaterialTheme.typography.bodyLarge,
-                                textDecoration = if (todo.isCompleted) TextDecoration.LineThrough else TextDecoration.None,
-                                color = if (todo.isCompleted) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f) else MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            IconButton(
-                                onClick = {
-                                    broToDoListViewModel.deleteToDoById(todo.id)
-                                }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Delete,
-                                    contentDescription = "Delete Task",
-                                    tint = MaterialTheme.colorScheme.error
-                                )
-                            }
+                    ToDoItemCard(
+                        todo = todo,
+                        onCheckedChange = { isChecked ->
+                            broToDoListViewModel.updateToDoCompletionStatus(todo.id, isChecked)
+                        },
+                        onItemClick = {
+                            broToDoListViewModel.updateToDoCompletionStatus(todo.id, !todo.isCompleted)
+                        },
+                        onDeleteClick = {
+                            broToDoListViewModel.deleteToDoById(todo.id)
                         }
-                    }
+                    )
                 }
             }
         }
@@ -160,6 +129,53 @@ fun ToDoListScreenView(broToDoListViewModel: BroToDoListViewModel) {
                 broToDoListViewModel.addToDo(task = task)
             }
         )
+    }
+}
+
+@Composable
+fun ToDoItemCard(
+    todo: ToDoEntity,
+    onCheckedChange: (Boolean) -> Unit,
+    onItemClick: () -> Unit,
+    onDeleteClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onItemClick)
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Checkbox(
+                checked = todo.isCompleted,
+                onCheckedChange = onCheckedChange
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = todo.task,
+                style = MaterialTheme.typography.bodyLarge,
+                textDecoration = if (todo.isCompleted) TextDecoration.LineThrough else TextDecoration.None,
+                color = if (todo.isCompleted) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f) else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            IconButton(
+                onClick = onDeleteClick
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = "Delete Task",
+                    tint = MaterialTheme.colorScheme.error
+                )
+            }
+        }
     }
 }
 
