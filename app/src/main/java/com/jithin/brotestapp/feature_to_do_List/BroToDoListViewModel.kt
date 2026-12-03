@@ -29,7 +29,7 @@ class BroToDoListViewModel(
             task = task,
             isCompleted = false
         )
-        _toDoList.value += todo
+        _toDoList.value = listOf(todo) + _toDoList.value
     }
 
     fun deleteToDoById(id: String) {
