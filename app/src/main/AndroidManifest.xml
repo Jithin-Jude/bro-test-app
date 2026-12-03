@@ -19,7 +19,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.BroTestApp"
-            android:windowSoftInputMode="adjustResize"></activity>
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".MyActivity"
             android:exported="false" />
@@ -31,6 +31,20 @@
             android:exported="true"
             android:theme="@style/Theme.BroTestApp"
             android:windowSoftInputMode="adjustResize">
+
+            <!-- <intent-filter> -->
+            <!-- <action android:name="android.intent.action.MAIN" /> -->
+
+
+            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+            <!-- </intent-filter> -->
+        </activity>
+        <activity
+            android:name=".UserProfileActivity"
+            android:exported="true"
+            android:label="@string/title_activity_user_profile"
+            android:theme="@style/Theme.BroTestApp"
+            android:windowSoftInputMode="adjustResize">
 <!--            <intent-filter>-->
 <!--                <action android:name="android.intent.action.MAIN" />-->
 
@@ -38,11 +52,11 @@
 <!--            </intent-filter>-->
         </activity>
         <activity
-            android:name=".UserProfileActivity"
+            android:name=".feature_to_do_List.BroToDoListActivity"
             android:exported="true"
-            android:label="@string/title_activity_user_profile"
+            android:label="@string/title_activity_bro_to_do_list"
             android:theme="@style/Theme.BroTestApp"
-            android:windowSoftInputMode="adjustResize" >
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
