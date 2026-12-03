@@ -18,8 +18,7 @@ import kotlinx.coroutines.flow.asStateFlow
 class BroToDoListViewModel(
     savedStateHandle: SavedStateHandle,
 ): ViewModel() {
-
-    private val _toDoList = MutableStateFlow<List<ToDoEntity>>(emptyList())
+    private val _toDoList = savedStateHandle.getMutableStateFlow("", listOf<ToDoEntity>())
     val toDoList = _toDoList.asStateFlow()
 
     fun addToDo(task: String) {
