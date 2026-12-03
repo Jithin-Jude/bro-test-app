@@ -46,4 +46,5 @@
     </string>
     <string name="title_activity_user_profile">UserProfileActivity</string>
     <string name="title_activity_bro_to_do_list">BroToDoList</string>
+    <string name="title_activity_main_review">BroReviewActivity</string>
 </resources>
