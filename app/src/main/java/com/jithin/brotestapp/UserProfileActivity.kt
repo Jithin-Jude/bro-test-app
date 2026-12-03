@@ -52,9 +52,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.jithin.brotestapp.ui.theme.BTAColorSecondaryText
-import com.jithin.brotestapp.ui.theme.BroTestAppTheme
-import com.jithin.brotestapp.ui.theme.Purple40
+import com.jithin.brotestapp.core.ui.theme.BTAColorSecondaryText
+import com.jithin.brotestapp.core.ui.theme.BroTestAppTheme
+import com.jithin.brotestapp.core.ui.theme.Purple40
 import kotlinx.coroutines.launch
 
 class UserProfileActivity : ComponentActivity() {

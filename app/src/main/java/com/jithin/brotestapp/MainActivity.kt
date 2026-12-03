@@ -1,7 +1,6 @@
 package com.jithin.brotestapp
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -30,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.window.core.layout.WindowSizeClass
 import com.jithin.brotestapp.BroLogger.printLog
-import com.jithin.brotestapp.ui.theme.BroTestAppTheme
+import com.jithin.brotestapp.core.ui.theme.BroTestAppTheme
 
 class MainActivity : ComponentActivity() {
 

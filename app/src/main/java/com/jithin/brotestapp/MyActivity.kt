@@ -3,7 +3,6 @@ package com.jithin.brotestapp
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.os.PersistableBundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -23,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jithin.brotestapp.BroLogger.printLog
-import com.jithin.brotestapp.ui.theme.BroTestAppTheme
+import com.jithin.brotestapp.core.ui.theme.BroTestAppTheme
 
 
 /*

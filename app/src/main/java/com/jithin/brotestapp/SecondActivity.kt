@@ -21,15 +21,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.coroutineScope
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import com.jithin.brotestapp.BroLogger.printLog
-import com.jithin.brotestapp.ui.theme.BroTestAppTheme
-import kotlinx.coroutines.launch
+import com.jithin.brotestapp.core.ui.theme.BroTestAppTheme
 
 class SecondActivity : ComponentActivity() {
 

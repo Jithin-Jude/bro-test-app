@@ -1,4 +1,4 @@
-package com.jithin.brotestapp.ui.theme
+package com.jithin.brotestapp.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

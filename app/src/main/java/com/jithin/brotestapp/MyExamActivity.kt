@@ -8,18 +8,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.jithin.brotestapp.ui.theme.BroTestAppTheme
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import com.jithin.brotestapp.core.ui.theme.BroTestAppTheme
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 
