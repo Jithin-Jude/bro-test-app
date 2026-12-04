@@ -1,4 +1,4 @@
-package com.jithin.brotestapp.feature_to_do_List
+package com.jithin.brotestapp.features.feature_to_do_List
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize

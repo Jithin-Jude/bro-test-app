@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context=".xml_test.MyXmlActivity">
+    tools:context=".features.xml_test.MyXmlActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"

@@ -29,7 +29,7 @@
             android:name=".MyExamActivity"
             android:exported="false" />
         <activity
-            android:name=".xml_test.MyXmlActivity"
+            android:name=".features.xml_test.MyXmlActivity"
             android:exported="true"
             android:theme="@style/Theme.BroTestApp"
             android:windowSoftInputMode="adjustResize">
@@ -56,7 +56,7 @@
             <!-- </intent-filter> -->
         </activity>
         <activity
-            android:name=".feature_to_do_List.BroToDoListActivity"
+            android:name=".features.feature_to_do_List.BroToDoListActivity"
             android:exported="true"
             android:label="@string/title_activity_bro_to_do_list"
             android:theme="@style/Theme.BroTestApp"

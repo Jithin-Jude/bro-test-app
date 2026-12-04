@@ -1,4 +1,4 @@
-package com.jithin.brotestapp.xml_test
+package com.jithin.brotestapp.features.xml_test
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment
