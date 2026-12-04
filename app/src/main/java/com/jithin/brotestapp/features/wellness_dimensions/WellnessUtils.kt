@@ -36,6 +36,7 @@ object WellnessUtils {
                 val route = jsonObject.getString("route")
                 val iconName = jsonObject.getString("icon")
                 val shortDescription = jsonObject.getString("shortDescription")
+                val longDescription = jsonObject.getString("longDescription")
 
                 val icon = when (iconName.lowercase()) {
                     "favorite" -> Icons.Default.Favorite
@@ -54,7 +55,8 @@ object WellnessUtils {
                         title = title,
                         route = route,
                         icon = icon,
-                        shortDescription = shortDescription
+                        shortDescription = shortDescription,
+                        longDescription = longDescription
                     )
                 )
             }

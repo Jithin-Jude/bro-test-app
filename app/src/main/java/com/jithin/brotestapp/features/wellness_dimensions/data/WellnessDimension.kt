@@ -16,5 +16,6 @@ data class WellnessDimension(
     val title: String,
     val route: String,
     val icon: ImageVector,
-    val shortDescription: String
+    val shortDescription: String,
+    val longDescription: String
 )

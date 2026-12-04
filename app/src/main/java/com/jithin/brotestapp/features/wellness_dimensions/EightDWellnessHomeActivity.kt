@@ -87,28 +87,44 @@ fun AppNavigation() {
             )
         }
         composable("emotional") {
-            EmotionalWellnessScreenView()
+            EmotionalWellnessScreenView(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable("occupational") {
-            OccupationalWellnessScreenView()
+            OccupationalWellnessScreenView(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable("intellectual") {
-            IntellectualWellnessScreenView()
+            IntellectualWellnessScreenView(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable("environmental") {
-            EnvironmentalWellnessScreenView()
+            EnvironmentalWellnessScreenView(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable("financial") {
-            FinancialWellnessScreenView()
+            FinancialWellnessScreenView(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable("physical") {
-            PhysicalWellnessScreenView()
+            PhysicalWellnessScreenView(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable("social") {
-            SocialWellnessScreenView()
+            SocialWellnessScreenView(
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable("spiritual") {
-            SpiritualWellnessScreenView()
+            SpiritualWellnessScreenView(
+                onBackClick = { navController.popBackStack() }
+            )
         }
     }
 }
