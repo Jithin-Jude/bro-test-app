@@ -27,6 +27,10 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material3.CardDefaults
+import android.content.Context
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import org.json.JSONArray
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -115,56 +119,8 @@ fun EightDWellnessHomeScreenView(
     modifier: Modifier = Modifier,
     onNavigate: (String) -> Unit = {}
 ) {
-    val dimensions = listOf(
-        WellnessDimension(
-            title = "Emotional",
-            route = "emotional",
-            icon = Icons.Default.Favorite,
-            shortDescription = "Coping effectively with life & relationships"
-        ),
-        WellnessDimension(
-            title = "Occupational",
-            route = "occupational",
-            icon = Icons.Default.Work,
-            shortDescription = "Personal satisfaction & enrichment through work"
-        ),
-        WellnessDimension(
-            title = "Intellectual",
-            route = "intellectual",
-            icon = Icons.Default.School,
-            shortDescription = "Creative abilities & expanding knowledge"
-        ),
-        WellnessDimension(
-            title = "Environmental",
-            route = "environmental",
-            icon = Icons.Default.Eco,
-            shortDescription = "Good health in pleasant surroundings"
-        ),
-        WellnessDimension(
-            title = "Financial",
-            route = "financial",
-            icon = Icons.Default.AttachMoney,
-            shortDescription = "Satisfaction with financial situations"
-        ),
-        WellnessDimension(
-            title = "Social",
-            route = "social",
-            icon = Icons.Default.People,
-            shortDescription = "Connection, belonging, and support"
-        ),
-        WellnessDimension(
-            title = "Physical",
-            route = "physical",
-            icon = Icons.Default.FitnessCenter,
-            shortDescription = "Activity, nutrition, and adequate sleep"
-        ),
-        WellnessDimension(
-            title = "Spiritual",
-            route = "spiritual",
-            icon = Icons.Default.SelfImprovement,
-            shortDescription = "Meaning and purpose in life"
-        )
-    )
+    val context = LocalContext.current
+    val dimensions = remember { WellnessUtils.loadWellnessDimensionsFromAssets(context) }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),

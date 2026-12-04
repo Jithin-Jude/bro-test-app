@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Emotional",
+    "route": "emotional",
+    "icon": "favorite",
+    "shortDescription": "Coping effectively with life & relationships"
+  },
+  {
+    "title": "Occupational",
+    "route": "occupational",
+    "icon": "work",
+    "shortDescription": "Personal satisfaction & enrichment through work"
+  },
+  {
+    "title": "Intellectual",
+    "route": "intellectual",
+    "icon": "school",
+    "shortDescription": "Creative abilities & expanding knowledge"
+  },
+  {
+    "title": "Environmental",
+    "route": "environmental",
+    "icon": "eco",
+    "shortDescription": "Good health in pleasant surroundings"
+  },
+  {
+    "title": "Financial",
+    "route": "financial",
+    "icon": "attachmoney",
+    "shortDescription": "Satisfaction with financial situations"
+  },
+  {
+    "title": "Social",
+    "route": "social",
+    "icon": "people",
+    "shortDescription": "Connection, belonging, and support"
+  },
+  {
+    "title": "Physical",
+    "route": "physical",
+    "icon": "fitnesscenter",
+    "shortDescription": "Activity, nutrition, and adequate sleep"
+  },
+  {
+    "title": "Spiritual",
+    "route": "spiritual",
+    "icon": "selfimprovement",
+    "shortDescription": "Meaning and purpose in life"
+  }
+]
