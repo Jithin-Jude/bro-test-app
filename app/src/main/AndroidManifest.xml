@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -61,6 +61,20 @@
             android:label="@string/title_activity_bro_to_do_list"
             android:theme="@style/Theme.BroTestApp"
             android:windowSoftInputMode="adjustResize">
+
+            <!-- <intent-filter> -->
+            <!-- <action android:name="android.intent.action.MAIN" /> -->
+
+
+            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+            <!-- </intent-filter> -->
+        </activity>
+        <activity
+            android:name=".BroReviewActivity"
+            android:exported="true"
+            android:label="@string/title_activity_main_review"
+            android:theme="@style/Theme.BroTestApp"
+            android:windowSoftInputMode="adjustResize">
 <!--            <intent-filter>-->
 <!--                <action android:name="android.intent.action.MAIN" />-->
 
@@ -68,9 +82,9 @@
 <!--            </intent-filter>-->
         </activity>
         <activity
-            android:name=".BroReviewActivity"
+            android:name=".features.wellness_dimensions.EightDWellnessHomeActivity"
             android:exported="true"
-            android:label="@string/title_activity_main_review"
+            android:label="@string/title_activity_eight_dwellness_home"
             android:theme="@style/Theme.BroTestApp"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

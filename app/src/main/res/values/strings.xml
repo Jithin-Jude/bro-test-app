@@ -47,4 +47,5 @@
     <string name="title_activity_user_profile">UserProfileActivity</string>
     <string name="title_activity_bro_to_do_list">BroToDoList</string>
     <string name="title_activity_main_review">BroReviewActivity</string>
+    <string name="title_activity_eight_dwellness_home">EightDWellnessHomeActivity</string>
 </resources>
