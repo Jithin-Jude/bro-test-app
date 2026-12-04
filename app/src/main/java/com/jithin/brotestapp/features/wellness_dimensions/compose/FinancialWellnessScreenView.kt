@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.jithin.brotestapp.features.wellness_dimensions.Screen
 import com.jithin.brotestapp.features.wellness_dimensions.WellnessUtils
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -40,7 +41,7 @@ fun FinancialWellnessScreenView(
 ) {
     val context = LocalContext.current
     val dimensions = remember { WellnessUtils.loadWellnessDimensionsFromAssets(context) }
-    val dimension = dimensions.find { it.route == "financial" } ?: dimensions.first()
+    val dimension = dimensions.find { it.route is Screen.Financial } ?: dimensions.first()
 
     Scaffold(
         modifier = modifier.fillMaxSize(),

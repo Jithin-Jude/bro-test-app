@@ -50,10 +50,23 @@ object WellnessUtils {
                     else -> Icons.Default.Favorite
                 }
 
+
+                val screen = when (route) {
+                    "emotional" -> Screen.Emotional
+                    "occupational" -> Screen.Occupational
+                    "intellectual" -> Screen.Intellectual
+                    "environmental" -> Screen.Environmental
+                    "financial" -> Screen.Financial
+                    "physical" -> Screen.Physical
+                    "social" -> Screen.Social
+                    "spiritual" -> Screen.Spiritual
+                    else -> Screen.Home
+                }
+
                 dimensions.add(
                     WellnessDimension(
                         title = title,
-                        route = route,
+                        route = screen,
                         icon = icon,
                         shortDescription = shortDescription,
                         longDescription = longDescription

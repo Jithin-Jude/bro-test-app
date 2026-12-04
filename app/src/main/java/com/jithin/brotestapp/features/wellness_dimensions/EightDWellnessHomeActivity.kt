@@ -79,49 +79,49 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = "home"
+        startDestination = Screen.Home
     ) {
-        composable("home") {
+        composable<Screen.Home> {
             EightDWellnessHomeScreenView(
-                onNavigate = { route -> navController.navigate(route) }
+                onNavigate = { screen -> navController.navigate(screen) }
             )
         }
-        composable("emotional") {
+        composable<Screen.Emotional> {
             EmotionalWellnessScreenView(
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable("occupational") {
+        composable<Screen.Occupational> {
             OccupationalWellnessScreenView(
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable("intellectual") {
+        composable<Screen.Intellectual> {
             IntellectualWellnessScreenView(
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable("environmental") {
+        composable<Screen.Environmental> {
             EnvironmentalWellnessScreenView(
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable("financial") {
+        composable<Screen.Financial> {
             FinancialWellnessScreenView(
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable("physical") {
+        composable<Screen.Physical> {
             PhysicalWellnessScreenView(
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable("social") {
+        composable<Screen.Social> {
             SocialWellnessScreenView(
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable("spiritual") {
+        composable<Screen.Spiritual> {
             SpiritualWellnessScreenView(
                 onBackClick = { navController.popBackStack() }
             )
@@ -133,7 +133,7 @@ fun AppNavigation() {
 @Composable
 fun EightDWellnessHomeScreenView(
     modifier: Modifier = Modifier,
-    onNavigate: (String) -> Unit = {}
+    onNavigate: (Screen) -> Unit = {}
 ) {
     val context = LocalContext.current
     val dimensions = remember { WellnessUtils.loadWellnessDimensionsFromAssets(context) }
