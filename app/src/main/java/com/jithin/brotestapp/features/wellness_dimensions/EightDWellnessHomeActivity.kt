@@ -28,6 +28,14 @@ import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material3.CardDefaults
 import android.content.Context
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import org.json.JSONArray
@@ -79,7 +87,29 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = Screen.Home
+        startDestination = Screen.Home,
+
+        enterTransition = {
+            slideInHorizontally(
+                animationSpec = tween(1000),
+                initialOffsetX = { fullWidth -> fullWidth }
+            )
+        },
+
+        exitTransition = {
+            ExitTransition.None
+        },
+
+        popEnterTransition = {
+            EnterTransition.None
+        },
+
+        popExitTransition = {
+            slideOutHorizontally(
+                animationSpec = tween(1000),
+                targetOffsetX = { fullWidth -> fullWidth }
+            )
+        }
     ) {
         composable<Screen.Home> {
             EightDWellnessHomeScreenView(
