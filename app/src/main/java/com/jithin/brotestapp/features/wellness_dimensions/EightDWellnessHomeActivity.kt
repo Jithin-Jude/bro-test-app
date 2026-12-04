@@ -83,7 +83,9 @@ fun AppNavigation() {
     ) {
         composable<Screen.Home> {
             EightDWellnessHomeScreenView(
-                onNavigate = { screen -> navController.navigate(screen) }
+                onNavigate = { screen ->
+                    navController.navigate(screen)
+                }
             )
         }
         composable<Screen.Emotional> {
