@@ -5,7 +5,37 @@
     "route": "emotional",
     "icon": "favorite",
     "shortDescription": "Coping effectively with life & relationships",
-    "longDescription": "Emotional wellness involves coping effectively with life and creating satisfying relationships. Being aware of and accepting your feelings (both positive and negative), expressing emotions appropriately, having a positive attitude, and maintaining resilience during stressful times are key aspects of emotional well-being."
+    "longDescription": "Emotional wellness involves coping effectively with life and creating satisfying relationships. Being aware of and accepting your feelings (both positive and negative), expressing emotions appropriately, having a positive attitude, and maintaining resilience during stressful times are key aspects of emotional well-being.",
+    "whyItMatters": "Recognizing emotions can help you respond thoughtfully instead of reacting automatically.",
+    "practices": [
+      {
+        "title": "5-Minute Mindfulness Pause",
+        "description": "Take a brief pause to observe thoughts and feelings without judgment.",
+        "duration": "5 mins"
+      },
+      {
+        "title": "Emotion Labeling",
+        "description": "Write down exact emotions you are feeling right now to build self-awareness.",
+        "duration": "3 mins"
+      },
+      {
+        "title": "Gratitude Reflection",
+        "description": "Note 3 things or moments that brought you comfort or joy today.",
+        "duration": "5 mins"
+      }
+    ],
+    "learnItems": [
+      {
+        "title": "Understanding Emotional Triggers",
+        "readTime": "4 min read",
+        "content": "Learn how external events influence internal reactions and how creating a mindful pause empowers you to respond thoughtfully rather than reacting automatically."
+      },
+      {
+        "title": "The Power of Vulnerability",
+        "readTime": "5 min read",
+        "content": "Explore how accepting and expressing emotions appropriately fosters deeper self-compassion and healthier interpersonal relationships."
+      }
+    ]
   },
   {
     "id": "occupational",
@@ -13,7 +43,37 @@
     "route": "occupational",
     "icon": "work",
     "shortDescription": "Personal satisfaction & enrichment through work",
-    "longDescription": "Occupational wellness refers to personal satisfaction and enrichment derived from one’s work and professional activities. Finding fulfillment in your job, maintaining a healthy work-life balance, building positive relationships with colleagues, and aligning your work with your values, skills, and interests are essential components of occupational wellness."
+    "longDescription": "Occupational wellness refers to personal satisfaction and enrichment derived from one’s work and professional activities. Finding fulfillment in your job, maintaining a healthy work-life balance, building positive relationships with colleagues, and aligning your work with your values, skills, and interests are essential components of occupational wellness.",
+    "whyItMatters": "Finding purpose in your work prevents burnout and brings lasting personal fulfillment.",
+    "practices": [
+      {
+        "title": "Boundary Setting",
+        "description": "Define clear start and end times for work tasks to protect personal time.",
+        "duration": "5 mins"
+      },
+      {
+        "title": "Skill Micro-Learning",
+        "description": "Dedicate a few minutes to learn a new tool or concept related to your career.",
+        "duration": "10 mins"
+      },
+      {
+        "title": "Workplace Gratitude",
+        "description": "Send a note of appreciation to a colleague or mentor.",
+        "duration": "3 mins"
+      }
+    ],
+    "learnItems": [
+      {
+        "title": "Finding Work-Life Harmony",
+        "readTime": "5 min read",
+        "content": "Strategies for balancing professional ambition with personal wellbeing, avoiding burnout, and deriving true enrichment from your work."
+      },
+      {
+        "title": "Effective Workplace Communication",
+        "readTime": "4 min read",
+        "content": "How to build supportive relationships with colleagues and advocate for your professional growth constructively."
+      }
+    ]
   },
   {
     "id": "intellectual",
@@ -21,7 +81,37 @@
     "route": "intellectual",
     "icon": "school",
     "shortDescription": "Creative abilities & expanding knowledge",
-    "longDescription": "Intellectual wellness is about recognizing creative abilities and finding ways to expand your knowledge and skills. Engaging in lifelong learning, staying curious, thinking critically, exploring new ideas, and challenging your mind through reading, hobbies, or creative pursuits help foster intellectual vitality."
+    "longDescription": "Intellectual wellness is about recognizing creative abilities and finding ways to expand your knowledge and skills. Engaging in lifelong learning, staying curious, thinking critically, exploring new ideas, and challenging your mind through reading, hobbies, or creative pursuits help foster intellectual vitality.",
+    "whyItMatters": "Continuous learning keeps your mind sharp, adaptable, and open to new creative possibilities.",
+    "practices": [
+      {
+        "title": "Curiosity Reading",
+        "description": "Read an article or chapter on a topic outside your usual field.",
+        "duration": "15 mins"
+      },
+      {
+        "title": "Brainstorming Session",
+        "description": "Write down 5 creative solutions or ideas for a current challenge.",
+        "duration": "10 mins"
+      },
+      {
+        "title": "Puzzle or Logic Game",
+        "description": "Engage in a quick mental exercise like chess, sudoku, or word puzzles.",
+        "duration": "10 mins"
+      }
+    ],
+    "learnItems": [
+      {
+        "title": "Cultivating Lifelong Curiosity",
+        "readTime": "4 min read",
+        "content": "Why staying intellectually curious enhances cognitive vitality, adaptability, and creative problem-solving skills."
+      },
+      {
+        "title": "The Art of Critical Thinking",
+        "readTime": "6 min read",
+        "content": "Methods for evaluating information objectively, exploring new ideas, and challenging your mind effectively."
+      }
+    ]
   },
   {
     "id": "environmental",
@@ -29,7 +119,37 @@
     "route": "environmental",
     "icon": "eco",
     "shortDescription": "Good health in pleasant surroundings",
-    "longDescription": "Environmental wellness involves good health by occupying pleasant, stimulating environments that support well-being. Respecting your surroundings, recognizing the impact of the environment on your health, keeping your living and working spaces clean and organized, and promoting global environmental health (such as conservation and recycling) contribute to this dimension."
+    "longDescription": "Environmental wellness involves good health by occupying pleasant, stimulating environments that support well-being. Respecting your surroundings, recognizing the impact of the environment on your health, keeping your living and working spaces clean and organized, and promoting global environmental health (such as conservation and recycling) contribute to this dimension.",
+    "whyItMatters": "A clean, peaceful surrounding directly reduces stress and enhances your daily focus and mood.",
+    "practices": [
+      {
+        "title": "Workspace Reset",
+        "description": "Declutter and organize your immediate physical workspace.",
+        "duration": "10 mins"
+      },
+      {
+        "title": "Nature Connection",
+        "description": "Spend a few moments outdoors observing plants, trees, or sky.",
+        "duration": "10 mins"
+      },
+      {
+        "title": "Sustainable Swap",
+        "description": "Identify one eco-friendly habit to adopt this week, like reducing single-use plastics.",
+        "duration": "5 mins"
+      }
+    ],
+    "learnItems": [
+      {
+        "title": "How Spaces Shape Wellbeing",
+        "readTime": "4 min read",
+        "content": "Discover the profound impact of organized, stimulating, and pleasant physical environments on your mental clarity and mood."
+      },
+      {
+        "title": "Sustainable Living Basics",
+        "readTime": "5 min read",
+        "content": "Small, impactful steps toward environmental stewardship, conservation, and global ecological health."
+      }
+    ]
   },
   {
     "id": "financial",
@@ -37,7 +157,37 @@
     "route": "financial",
     "icon": "attachmoney",
     "shortDescription": "Satisfaction with financial situations",
-    "longDescription": "Financial wellness is satisfaction with current and future financial situations. Living within your means, managing money wisely, planning for the future through savings, investments, and budgeting, and reducing financial stress through responsible habits are key to achieving financial security and peace of mind."
+    "longDescription": "Financial wellness is satisfaction with current and future financial situations. Living within your means, managing money wisely, planning for the future through savings, investments, and budgeting, and reducing financial stress through responsible habits are key to achieving financial security and peace of mind.",
+    "whyItMatters": "Financial clarity reduces chronic anxiety and gives you the freedom to pursue your goals with confidence.",
+    "practices": [
+      {
+        "title": "Expense Review",
+        "description": "Review today's transactions and ensure alignment with budget goals.",
+        "duration": "5 mins"
+      },
+      {
+        "title": "Savings Transfer",
+        "description": "Automatically transfer a small amount to your savings or investment account.",
+        "duration": "3 mins"
+      },
+      {
+        "title": "Financial Goal Check",
+        "description": "Visualize your top financial milestone and review progress.",
+        "duration": "5 mins"
+      }
+    ],
+    "learnItems": [
+      {
+        "title": "Mastering Mindful Spending",
+        "readTime": "5 min read",
+        "content": "Aligning your financial decisions with your core values to reduce money anxiety and build long-term security."
+      },
+      {
+        "title": "The Basics of Smart Budgeting",
+        "readTime": "6 min read",
+        "content": "Practical frameworks for living within your means, saving consistently, and planning for future milestones."
+      }
+    ]
   },
   {
     "id": "social",
@@ -45,7 +195,37 @@
     "route": "social",
     "icon": "people",
     "shortDescription": "Connection, belonging, and support",
-    "longDescription": "Social wellness is developing a sense of connection, belonging, and a well-developed support system. Building healthy, supportive relationships with family, friends, and the community, practicing effective communication, and contributing to the well-being of others help foster strong social bonds."
+    "longDescription": "Social wellness is developing a sense of connection, belonging, and a well-developed support system. Building healthy, supportive relationships with family, friends, and the community, practicing effective communication, and contributing to the well-being of others help foster strong social bonds.",
+    "whyItMatters": "Deep social connections provide vital emotional support and a profound sense of belonging.",
+    "practices": [
+      {
+        "title": "Meaningful Check-in",
+        "description": "Reach out to a friend or family member with a thoughtful message.",
+        "duration": "5 mins"
+      },
+      {
+        "title": "Active Listening Practice",
+        "description": "Have a conversation focused entirely on understanding another person's perspective.",
+        "duration": "15 mins"
+      },
+      {
+        "title": "Community Contribution",
+        "description": "Explore local volunteer or group activities.",
+        "duration": "10 mins"
+      }
+    ],
+    "learnItems": [
+      {
+        "title": "Building a Strong Support System",
+        "readTime": "5 min read",
+        "content": "The importance of authentic connection, belonging, and nurturing reciprocal relationships in your community."
+      },
+      {
+        "title": "Navigating Conflict with Empathy",
+        "readTime": "4 min read",
+        "content": "Techniques for effective communication and resolving interpersonal differences constructively."
+      }
+    ]
   },
   {
     "id": "physical",
@@ -53,7 +233,37 @@
     "route": "physical",
     "icon": "fitnesscenter",
     "shortDescription": "Activity, nutrition, and adequate sleep",
-    "longDescription": "Physical wellness recognizes the need for regular physical activity, healthy nutrition, and adequate sleep. Taking care of your body through exercise, eating a balanced diet, getting enough rest, avoiding harmful habits, and seeking timely medical care are fundamental to physical health and vitality."
+    "longDescription": "Physical wellness recognizes the need for regular physical activity, healthy nutrition, and adequate sleep. Taking care of your body through exercise, eating a balanced diet, getting enough rest, avoiding harmful habits, and seeking timely medical care are fundamental to physical health and vitality.",
+    "whyItMatters": "Taking care of your body builds the energy, resilience, and vitality needed to enjoy life fully.",
+    "practices": [
+      {
+        "title": "Morning Mobility Flow",
+        "description": "Gentle stretching to awaken muscles and improve joint flexibility.",
+        "duration": "10 mins"
+      },
+      {
+        "title": "Hydration Boost",
+        "description": "Drink a full glass of water and take deep breaths.",
+        "duration": "2 mins"
+      },
+      {
+        "title": "Brisk Walk",
+        "description": "Take a refreshing walk outdoors to boost energy and circulation.",
+        "duration": "15 mins"
+      }
+    ],
+    "learnItems": [
+      {
+        "title": "The Science of Rest and Sleep",
+        "readTime": "5 min read",
+        "content": "Why restorative sleep and adequate recovery are vital cornerstones of physical health, immunity, and energy."
+      },
+      {
+        "title": "Fueling Your Body for Vitality",
+        "readTime": "6 min read",
+        "content": "Understanding balanced nutrition, mindful eating habits, and the role of regular physical activity."
+      }
+    ]
   },
   {
     "id": "spiritual",
@@ -61,6 +271,36 @@
     "route": "spiritual",
     "icon": "selfimprovement",
     "shortDescription": "Meaning and purpose in life",
-    "longDescription": "Spiritual wellness involves expanding our sense of purpose and meaning in life. Exploring deep beliefs, values, and ethics that guide your life, finding inner peace, connecting with something greater than yourself (whether through nature, religion, meditation, or art), and living in alignment with your core principles enrich spiritual well-being."
+    "longDescription": "Spiritual wellness involves expanding our sense of purpose and meaning in life. Exploring deep beliefs, values, and ethics that guide your life, finding inner peace, connecting with something greater than yourself (whether through nature, religion, meditation, or art), and living in alignment with your core principles enrich spiritual well-being.",
+    "whyItMatters": "A strong sense of purpose and inner peace anchors you through life's inevitable uncertainties.",
+    "practices": [
+      {
+        "title": "Inner Stillness",
+        "description": "Sit in quiet meditation or contemplation, focusing on your breath.",
+        "duration": "10 mins"
+      },
+      {
+        "title": "Values Alignment",
+        "description": "Reflect on whether your recent actions align with your core personal values.",
+        "duration": "5 mins"
+      },
+      {
+        "title": "Nature Appreciation",
+        "description": "Observe the beauty of the natural world with wonder and gratitude.",
+        "duration": "10 mins"
+      }
+    ],
+    "learnItems": [
+      {
+        "title": "Discovering Personal Meaning",
+        "readTime": "5 min read",
+        "content": "Exploring core beliefs, values, and practices that connect you to a greater sense of purpose and inner peace."
+      },
+      {
+        "title": "Mindfulness and Inner Harmony",
+        "readTime": "4 min read",
+        "content": "How quiet reflection and alignment with your principles enrich your spiritual well-being."
+      }
+    ]
   }
 ]

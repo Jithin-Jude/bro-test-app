@@ -22,10 +22,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -236,7 +236,7 @@ private fun OverviewTabContent(dimension: WellnessDimension) {
                 )
 
                 Text(
-                    text = getWhyItMattersText(dimension.id),
+                    text = dimension.whyItMatters,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = MaterialTheme.typography.bodyMedium.lineHeight * 1.4f
@@ -248,7 +248,7 @@ private fun OverviewTabContent(dimension: WellnessDimension) {
 
 @Composable
 private fun PracticesTabContent(dimension: WellnessDimension) {
-    val practices = getPracticesForDimension(dimension.id)
+    val practices = dimension.practices
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -319,7 +319,7 @@ private fun PracticesTabContent(dimension: WellnessDimension) {
 
 @Composable
 private fun LearnTabContent(dimension: WellnessDimension) {
-    val learnItems = getLearnItemsForDimension(dimension.id)
+    val learnItems = dimension.learnItems
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -432,129 +432,7 @@ private fun TrackTabContent(dimension: WellnessDimension) {
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center
                 )
-
-                Text(
-                    text = "Consistent daily check-ins help you build lasting awareness and positive habits in this dimension.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
-
-                Button(
-                    onClick = { /* Action to log today's check-in */ },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(text = "Check In Today")
-                }
             }
         }
     }
 }
-
-data class PracticeItem(val title: String, val description: String, val duration: String)
-data class LearnItem(val title: String, val readTime: String, val content: String)
-
-private fun getPracticesForDimension(id: String): List<PracticeItem> {
-    return when (id.lowercase()) {
-        "emotional" -> listOf(
-            PracticeItem("5-Minute Mindfulness Pause", "Take a brief pause to observe thoughts and feelings without judgment.", "5 mins"),
-            PracticeItem("Emotion Labeling", "Write down exact emotions you are feeling right now to build self-awareness.", "3 mins"),
-            PracticeItem("Gratitude Reflection", "Note 3 things or moments that brought you comfort or joy today.", "5 mins")
-        )
-        "occupational" -> listOf(
-            PracticeItem("Boundary Setting", "Define clear start and end times for work tasks to protect personal time.", "5 mins"),
-            PracticeItem("Skill Micro-Learning", "Dedicate a few minutes to learn a new tool or concept related to your career.", "10 mins"),
-            PracticeItem("Workplace Gratitude", "Send a note of appreciation to a colleague or mentor.", "3 mins")
-        )
-        "intellectual" -> listOf(
-            PracticeItem("Curiosity Reading", "Read an article or chapter on a topic outside your usual field.", "15 mins"),
-            PracticeItem("Brainstorming Session", "Write down 5 creative solutions or ideas for a current challenge.", "10 mins"),
-            PracticeItem("Puzzle or Logic Game", "Engage in a quick mental exercise like chess, sudoku, or word puzzles.", "10 mins")
-        )
-        "environmental" -> listOf(
-            PracticeItem("Workspace Reset", "Declutter and organize your immediate physical workspace.", "10 mins"),
-            PracticeItem("Nature Connection", "Spend a few moments outdoors observing plants, trees, or sky.", "10 mins"),
-            PracticeItem("Sustainable Swap", "Identify one eco-friendly habit to adopt this week, like reducing single-use plastics.", "5 mins")
-        )
-        "financial" -> listOf(
-            PracticeItem("Expense Review", "Review today's transactions and ensure alignment with budget goals.", "5 mins"),
-            PracticeItem("Savings Transfer", "Automatically transfer a small amount to your savings or investment account.", "3 mins"),
-            PracticeItem("Financial Goal Check", "Visualize your top financial milestone and review progress.", "5 mins")
-        )
-        "social" -> listOf(
-            PracticeItem("Meaningful Check-in", "Reach out to a friend or family member with a thoughtful message.", "5 mins"),
-            PracticeItem("Active Listening Practice", "Have a conversation focused entirely on understanding another person's perspective.", "15 mins"),
-            PracticeItem("Community Contribution", "Explore local volunteer or group activities.", "10 mins")
-        )
-        "physical" -> listOf(
-            PracticeItem("Morning Mobility Flow", "Gentle stretching to awaken muscles and improve joint flexibility.", "10 mins"),
-            PracticeItem("Hydration Boost", "Drink a full glass of water and take deep breaths.", "2 mins"),
-            PracticeItem("Brisk Walk", "Take a refreshing walk outdoors to boost energy and circulation.", "15 mins")
-        )
-        "spiritual" -> listOf(
-            PracticeItem("Inner Stillness", "Sit in quiet meditation or contemplation, focusing on your breath.", "10 mins"),
-            PracticeItem("Values Alignment", "Reflect on whether your recent actions align with your core personal values.", "5 mins"),
-            PracticeItem("Nature Appreciation", "Observe the beauty of the natural world with wonder and gratitude.", "10 mins")
-        )
-        else -> listOf(
-            PracticeItem("Mindful Breathing", "Take slow, deep breaths to center your mind and body.", "5 mins"),
-            PracticeItem("Daily Reflection", "Journal about your experiences and key takeaways today.", "5 mins")
-        )
-    }
-}
-
-private fun getLearnItemsForDimension(id: String): List<LearnItem> {
-    return when (id.lowercase()) {
-        "emotional" -> listOf(
-            LearnItem("Understanding Emotional Triggers", "4 min read", "Learn how external events influence internal reactions and how creating a mindful pause empowers you to respond thoughtfully rather than reacting automatically."),
-            LearnItem("The Power of Vulnerability", "5 min read", "Explore how accepting and expressing emotions appropriately fosters deeper self-compassion and healthier interpersonal relationships.")
-        )
-        "occupational" -> listOf(
-            LearnItem("Finding Work-Life Harmony", "5 min read", "Strategies for balancing professional ambition with personal wellbeing, avoiding burnout, and deriving true enrichment from your work."),
-            LearnItem("Effective Workplace Communication", "4 min read", "How to build supportive relationships with colleagues and advocate for your professional growth constructively.")
-        )
-        "intellectual" -> listOf(
-            LearnItem("Cultivating Lifelong Curiosity", "4 min read", "Why staying intellectually curious enhances cognitive vitality, adaptability, and creative problem-solving skills."),
-            LearnItem("The Art of Critical Thinking", "6 min read", "Methods for evaluating information objectively, exploring new ideas, and challenging your mind effectively.")
-        )
-        "environmental" -> listOf(
-            LearnItem("How Spaces Shape Wellbeing", "4 min read", "Discover the profound impact of organized, stimulating, and pleasant physical environments on your mental clarity and mood."),
-            LearnItem("Sustainable Living Basics", "5 min read", "Small, impactful steps toward environmental stewardship, conservation, and global ecological health.")
-        )
-        "financial" -> listOf(
-            LearnItem("Mastering Mindful Spending", "5 min read", "Aligning your financial decisions with your core values to reduce money anxiety and build long-term security."),
-            LearnItem("The Basics of Smart Budgeting", "6 min read", "Practical frameworks for living within your means, saving consistently, and planning for future milestones.")
-        )
-        "social" -> listOf(
-            LearnItem("Building a Strong Support System", "5 min read", "The importance of authentic connection, belonging, and nurturing reciprocal relationships in your community."),
-            LearnItem("Navigating Conflict with Empathy", "4 min read", "Techniques for effective communication and resolving interpersonal differences constructively.")
-        )
-        "physical" -> listOf(
-            LearnItem("The Science of Rest and Sleep", "5 min read", "Why restorative sleep and adequate recovery are vital cornerstones of physical health, immunity, and energy."),
-            LearnItem("Fueling Your Body for Vitality", "6 min read", "Understanding balanced nutrition, mindful eating habits, and the role of regular physical activity.")
-        )
-        "spiritual" -> listOf(
-            LearnItem("Discovering Personal Meaning", "5 min read", "Exploring core beliefs, values, and practices that connect you to a greater sense of purpose and inner peace."),
-            LearnItem("Mindfulness and Inner Harmony", "4 min read", "How quiet reflection and alignment with your principles enrich your spiritual well-being.")
-        )
-        else -> listOf(
-            LearnItem("Foundations of Wellness", "4 min read", "An introduction to holistic wellbeing and integrating positive habits into your daily routine."),
-            LearnItem("Sustaining Long-Term Habits", "5 min read", "Proven strategies for turning positive intentions into lasting lifestyle changes.")
-        )
-    }
-}
-
-private fun getWhyItMattersText(id: String): String {
-    return when (id.lowercase()) {
-        "emotional" -> "Recognizing emotions can help you respond thoughtfully instead of reacting automatically."
-        "occupational" -> "Finding purpose in your work prevents burnout and brings lasting personal fulfillment."
-        "intellectual" -> "Continuous learning keeps your mind sharp, adaptable, and open to new creative possibilities."
-        "environmental" -> "A clean, peaceful surrounding directly reduces stress and enhances your daily focus and mood."
-        "financial" -> "Financial clarity reduces chronic anxiety and gives you the freedom to pursue your goals with confidence."
-        "social" -> "Deep social connections provide vital emotional support and a profound sense of belonging."
-        "physical" -> "Taking care of your body builds the energy, resilience, and vitality needed to enjoy life fully."
-        "spiritual" -> "A strong sense of purpose and inner peace anchors you through life's inevitable uncertainties."
-        else -> "Nurturing this dimension creates balance, resilience, and an overall higher quality of life."
-    }
-}
-

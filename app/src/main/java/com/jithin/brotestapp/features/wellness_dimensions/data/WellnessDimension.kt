@@ -19,5 +19,20 @@ data class WellnessDimension(
     val route: EDWAppNavigationRoute,
     val icon: ImageVector,
     val shortDescription: String,
-    val longDescription: String
+    val longDescription: String,
+    val whyItMatters: String,
+    val practices: List<PracticeItem>,
+    val learnItems: List<LearnItem>
+)
+
+data class PracticeItem(
+    val title: String,
+    val description: String,
+    val duration: String
+)
+
+data class LearnItem(
+    val title: String,
+    val readTime: String,
+    val content: String
 )

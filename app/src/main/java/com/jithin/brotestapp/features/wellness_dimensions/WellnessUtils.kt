@@ -10,6 +10,8 @@ import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Work
+import com.jithin.brotestapp.features.wellness_dimensions.data.LearnItem
+import com.jithin.brotestapp.features.wellness_dimensions.data.PracticeItem
 import com.jithin.brotestapp.features.wellness_dimensions.data.WellnessDimension
 import org.json.JSONArray
 
@@ -37,6 +39,37 @@ object WellnessUtils {
                 val iconName = jsonObject.getString("icon")
                 val shortDescription = jsonObject.getString("shortDescription")
                 val longDescription = jsonObject.getString("longDescription")
+                val whyItMatters = jsonObject.optString("whyItMatters", "Nurturing this dimension creates balance, resilience, and an overall higher quality of life.")
+
+                val practicesList = mutableListOf<PracticeItem>()
+                val practicesArray = jsonObject.optJSONArray("practices")
+                if (practicesArray != null) {
+                    for (j in 0 until practicesArray.length()) {
+                        val pObj = practicesArray.getJSONObject(j)
+                        practicesList.add(
+                            PracticeItem(
+                                title = pObj.getString("title"),
+                                description = pObj.getString("description"),
+                                duration = pObj.getString("duration")
+                            )
+                        )
+                    }
+                }
+
+                val learnItemsList = mutableListOf<LearnItem>()
+                val learnArray = jsonObject.optJSONArray("learnItems")
+                if (learnArray != null) {
+                    for (j in 0 until learnArray.length()) {
+                        val lObj = learnArray.getJSONObject(j)
+                        learnItemsList.add(
+                            LearnItem(
+                                title = lObj.getString("title"),
+                                readTime = lObj.getString("readTime"),
+                                content = lObj.getString("content")
+                            )
+                        )
+                    }
+                }
 
                 val icon = when (iconName.lowercase()) {
                     "favorite" -> Icons.Default.Favorite
@@ -63,7 +96,10 @@ object WellnessUtils {
                         route = edwAppNavigationRoute,
                         icon = icon,
                         shortDescription = shortDescription,
-                        longDescription = longDescription
+                        longDescription = longDescription,
+                        whyItMatters = whyItMatters,
+                        practices = practicesList,
+                        learnItems = learnItemsList
                     )
                 )
             }
