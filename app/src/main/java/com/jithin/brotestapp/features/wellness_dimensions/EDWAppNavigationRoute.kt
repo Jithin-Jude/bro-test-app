@@ -9,4 +9,10 @@ sealed interface EDWAppNavigationRoute {
 
     @Serializable
     data class WellnessDetails(val id: String) : EDWAppNavigationRoute
+
+    @Serializable
+    data object Settings : EDWAppNavigationRoute
+
+    @Serializable
+    data object PrivacyPolicy : EDWAppNavigationRoute
 }

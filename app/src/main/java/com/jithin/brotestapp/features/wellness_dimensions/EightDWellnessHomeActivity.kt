@@ -16,6 +16,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.jithin.brotestapp.core.ui.theme.BroTestAppTheme
+import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.EDWPrivacyPolicyScreenView
+import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.EDWSettingsScreenView
 import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.EightDWellnessHomeScreenView
 import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.WellnessDetailsScreenView
 
@@ -74,6 +76,16 @@ fun AppNavigation(viewModel: EightDWellnessViewModel) {
             val route = backStackEntry.toRoute<EDWAppNavigationRoute.WellnessDetails>()
             WellnessDetailsScreenView(
                 id = route.id,
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+        composable<EDWAppNavigationRoute.Settings> {
+            EDWSettingsScreenView(
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+        composable<EDWAppNavigationRoute.PrivacyPolicy> {
+            EDWPrivacyPolicyScreenView(
                 onBackClick = { navController.popBackStack() }
             )
         }
