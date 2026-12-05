@@ -1,4 +1,4 @@
-package com.jithin.brotestapp.features.wellness_dimensions.compose
+package com.jithin.brotestapp.features.wellness_dimensions.compose.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,7 +33,7 @@ import com.jithin.brotestapp.features.wellness_dimensions.EightDWellnessViewMode
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EmotionalWellnessScreenView(
+fun PhysicalWellnessScreenView(
     id: String,
     modifier: Modifier = Modifier,
     viewModel: EightDWellnessViewModel = viewModel(),

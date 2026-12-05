@@ -1,4 +1,4 @@
-package com.jithin.brotestapp.features.wellness_dimensions.compose
+package com.jithin.brotestapp.features.wellness_dimensions.compose.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,13 +28,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jithin.brotestapp.features.wellness_dimensions.EightDWellnessViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FinancialWellnessScreenView(
+fun OccupationalWellnessScreenView(
     id: String,
     modifier: Modifier = Modifier,
     viewModel: EightDWellnessViewModel = viewModel(),
