@@ -9,13 +9,13 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.jithin.brotestapp.features.wellness_dimensions.EDWAppRoute
+import com.jithin.brotestapp.features.wellness_dimensions.EDWAppNavigationRoute
 import com.jithin.brotestapp.features.wellness_dimensions.data.WellnessDimension
 
 @Composable
 fun WellnessDimensionsGrid(
     dimensions: List<WellnessDimension>,
-    onDimensionClick: (EDWAppRoute) -> Unit,
+    onDimensionClick: (EDWAppNavigationRoute) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyVerticalGrid(

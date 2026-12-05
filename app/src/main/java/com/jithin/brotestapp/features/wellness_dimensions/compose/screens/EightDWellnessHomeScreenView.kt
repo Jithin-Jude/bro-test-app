@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.jithin.brotestapp.features.wellness_dimensions.EDWAppRoute
+import com.jithin.brotestapp.features.wellness_dimensions.EDWAppNavigationRoute
 import com.jithin.brotestapp.features.wellness_dimensions.EightDWellnessViewModel
 import com.jithin.brotestapp.features.wellness_dimensions.compose.widgets.EDWBottomBar
 import com.jithin.brotestapp.features.wellness_dimensions.compose.widgets.EDWBottomNavItem
@@ -38,7 +38,7 @@ private val BOTTOM_NAV_ITEMS = listOf(
 fun EightDWellnessHomeScreenView(
     modifier: Modifier = Modifier,
     viewModel: EightDWellnessViewModel = viewModel(),
-    onNavigate: (EDWAppRoute) -> Unit = {}
+    onNavigate: (EDWAppNavigationRoute) -> Unit = {}
 ) {
     val dimensions by viewModel.dimensions.collectAsStateWithLifecycle()
 
