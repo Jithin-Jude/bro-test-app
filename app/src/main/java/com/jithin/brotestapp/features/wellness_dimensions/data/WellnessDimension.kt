@@ -1,7 +1,7 @@
 package com.jithin.brotestapp.features.wellness_dimensions.data
 
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.jithin.brotestapp.features.wellness_dimensions.Screen
+import com.jithin.brotestapp.features.wellness_dimensions.EDWAppRoute
 
 
 /*
@@ -16,7 +16,7 @@ import com.jithin.brotestapp.features.wellness_dimensions.Screen
 data class WellnessDimension(
     val id: String,
     val title: String,
-    val route: Screen,
+    val route: EDWAppRoute,
     val icon: ImageVector,
     val shortDescription: String,
     val longDescription: String

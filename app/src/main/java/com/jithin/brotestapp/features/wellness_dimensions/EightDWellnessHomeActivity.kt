@@ -77,7 +77,7 @@ fun AppNavigation(viewModel: EightDWellnessViewModel) {
 
     NavHost(
         navController = navController,
-        startDestination = Screen.Home,
+        startDestination = EDWAppRoute.Home,
 
         enterTransition = {
             slideInHorizontally(
@@ -101,7 +101,7 @@ fun AppNavigation(viewModel: EightDWellnessViewModel) {
             )
         }
     ) {
-        composable<Screen.Home> {
+        composable<EDWAppRoute.Home> {
             EightDWellnessHomeScreenView(
                 dimensions = dimensions,
                 onNavigate = { screen ->
@@ -109,57 +109,57 @@ fun AppNavigation(viewModel: EightDWellnessViewModel) {
                 }
             )
         }
-        composable<Screen.Emotional> { backStackEntry ->
-            val route = backStackEntry.toRoute<Screen.Emotional>()
+        composable<EDWAppRoute.Emotional> { backStackEntry ->
+            val route = backStackEntry.toRoute<EDWAppRoute.Emotional>()
             EmotionalWellnessScreenView(
                 id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Occupational> { backStackEntry ->
-            val route = backStackEntry.toRoute<Screen.Occupational>()
+        composable<EDWAppRoute.Occupational> { backStackEntry ->
+            val route = backStackEntry.toRoute<EDWAppRoute.Occupational>()
             OccupationalWellnessScreenView(
                 id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Intellectual> { backStackEntry ->
-            val route = backStackEntry.toRoute<Screen.Intellectual>()
+        composable<EDWAppRoute.Intellectual> { backStackEntry ->
+            val route = backStackEntry.toRoute<EDWAppRoute.Intellectual>()
             IntellectualWellnessScreenView(
                 id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Environmental> { backStackEntry ->
-            val route = backStackEntry.toRoute<Screen.Environmental>()
+        composable<EDWAppRoute.Environmental> { backStackEntry ->
+            val route = backStackEntry.toRoute<EDWAppRoute.Environmental>()
             EnvironmentalWellnessScreenView(
                 id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Financial> { backStackEntry ->
-            val route = backStackEntry.toRoute<Screen.Financial>()
+        composable<EDWAppRoute.Financial> { backStackEntry ->
+            val route = backStackEntry.toRoute<EDWAppRoute.Financial>()
             FinancialWellnessScreenView(
                 id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Physical> { backStackEntry ->
-            val route = backStackEntry.toRoute<Screen.Physical>()
+        composable<EDWAppRoute.Physical> { backStackEntry ->
+            val route = backStackEntry.toRoute<EDWAppRoute.Physical>()
             PhysicalWellnessScreenView(
                 id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Social> { backStackEntry ->
-            val route = backStackEntry.toRoute<Screen.Social>()
+        composable<EDWAppRoute.Social> { backStackEntry ->
+            val route = backStackEntry.toRoute<EDWAppRoute.Social>()
             SocialWellnessScreenView(
                 id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Spiritual> { backStackEntry ->
-            val route = backStackEntry.toRoute<Screen.Spiritual>()
+        composable<EDWAppRoute.Spiritual> { backStackEntry ->
+            val route = backStackEntry.toRoute<EDWAppRoute.Spiritual>()
             SpiritualWellnessScreenView(
                 id = route.id,
                 onBackClick = { navController.popBackStack() }
@@ -173,7 +173,7 @@ fun AppNavigation(viewModel: EightDWellnessViewModel) {
 fun EightDWellnessHomeScreenView(
     dimensions: List<WellnessDimension>,
     modifier: Modifier = Modifier,
-    onNavigate: (Screen) -> Unit = {}
+    onNavigate: (EDWAppRoute) -> Unit = {}
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),

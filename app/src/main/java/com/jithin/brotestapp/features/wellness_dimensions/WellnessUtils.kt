@@ -50,23 +50,23 @@ object WellnessUtils {
                     else -> Icons.Default.Favorite
                 }
 
-                val screen = when (id.lowercase()) {
-                    "emotional" -> Screen.Emotional(id)
-                    "occupational" -> Screen.Occupational(id)
-                    "intellectual" -> Screen.Intellectual(id)
-                    "environmental" -> Screen.Environmental(id)
-                    "financial" -> Screen.Financial(id)
-                    "physical" -> Screen.Physical(id)
-                    "social" -> Screen.Social(id)
-                    "spiritual" -> Screen.Spiritual(id)
-                    else -> Screen.Home
+                val edwAppRoute = when (id.lowercase()) {
+                    "emotional" -> EDWAppRoute.Emotional(id)
+                    "occupational" -> EDWAppRoute.Occupational(id)
+                    "intellectual" -> EDWAppRoute.Intellectual(id)
+                    "environmental" -> EDWAppRoute.Environmental(id)
+                    "financial" -> EDWAppRoute.Financial(id)
+                    "physical" -> EDWAppRoute.Physical(id)
+                    "social" -> EDWAppRoute.Social(id)
+                    "spiritual" -> EDWAppRoute.Spiritual(id)
+                    else -> EDWAppRoute.Home
                 }
 
                 dimensions.add(
                     WellnessDimension(
                         id = id,
                         title = title,
-                        route = screen,
+                        route = edwAppRoute,
                         icon = icon,
                         shortDescription = shortDescription,
                         longDescription = longDescription
