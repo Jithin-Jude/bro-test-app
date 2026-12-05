@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -25,9 +27,11 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +45,7 @@ import com.jithin.brotestapp.features.wellness_dimensions.compose.tabs.OverviewT
 import com.jithin.brotestapp.features.wellness_dimensions.compose.tabs.PracticesTabContent
 import com.jithin.brotestapp.features.wellness_dimensions.compose.tabs.TrackTabContent
 import com.jithin.brotestapp.features.wellness_dimensions.data.WellnessDimension
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,6 +60,12 @@ fun WellnessDetailsScreenView(
     if (dimension != null) {
         var selectedTab by remember { mutableIntStateOf(0) }
         val tabs = listOf("Overview", "Practices", "Learn", "Track")
+        val pagerState = rememberPagerState(pageCount = { tabs.size })
+        val coroutineScope = rememberCoroutineScope()
+
+        LaunchedEffect(pagerState.currentPage) {
+            selectedTab = pagerState.currentPage
+        }
 
         Scaffold(
             modifier = modifier.fillMaxSize(),
@@ -81,9 +92,8 @@ fun WellnessDetailsScreenView(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .verticalScroll(rememberScrollState())
-                    .padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp)
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 // Header Card
                 ElevatedCard(
@@ -154,7 +164,12 @@ fun WellnessDetailsScreenView(
                         tabs.forEachIndexed { index, title ->
                             Tab(
                                 selected = selectedTab == index,
-                                onClick = { selectedTab = index },
+                                onClick = {
+                                    selectedTab = index
+                                    coroutineScope.launch {
+                                        pagerState.animateScrollToPage(index)
+                                    }
+                                },
                                 text = {
                                     Text(
                                         text = title,
@@ -168,12 +183,27 @@ fun WellnessDetailsScreenView(
                     }
                 }
 
-                // Tab Content based on selectedTab
-                when (selectedTab) {
-                    0 -> OverviewTabContent(dimension)
-                    1 -> PracticesTabContent(dimension)
-                    2 -> LearnTabContent(dimension)
-                    3 -> TrackTabContent(dimension)
+                // Horizontal Pager for Tab Content (Swiping like WhatsApp)
+                HorizontalPager(
+                    state = pagerState,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                ) { page ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(vertical = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        when (page) {
+                            0 -> OverviewTabContent(dimension)
+                            1 -> PracticesTabContent(dimension)
+                            2 -> LearnTabContent(dimension)
+                            3 -> TrackTabContent(dimension)
+                        }
+                    }
                 }
             }
         }

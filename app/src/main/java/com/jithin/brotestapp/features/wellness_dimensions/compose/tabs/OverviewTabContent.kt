@@ -23,7 +23,6 @@ internal fun OverviewTabContent(dimension: WellnessDimension) {
     ) {
         ElevatedCard(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.elevatedCardColors(
                 containerColor = MaterialTheme.colorScheme.surface
             ),
@@ -31,8 +30,7 @@ internal fun OverviewTabContent(dimension: WellnessDimension) {
         ) {
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(24.dp),
+                    .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
@@ -45,8 +43,7 @@ internal fun OverviewTabContent(dimension: WellnessDimension) {
                 Text(
                     text = dimension.longDescription,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    lineHeight = MaterialTheme.typography.bodyMedium.lineHeight * 1.4f
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
         }
