@@ -6,7 +6,7 @@ import com.jithin.brotestapp.features.wellness_dimensions.Screen
 
 /*
  * --------------------------------------------------------------------------
- * File: WellnessDimension.dart
+ * File: WellnessDimension.kt
  * Developer: <Jithin/Jude>
  * Created: 04/12/26
  * Copyright © 2026. All rights reserved.
@@ -14,6 +14,7 @@ import com.jithin.brotestapp.features.wellness_dimensions.Screen
  */
 
 data class WellnessDimension(
+    val id: String,
     val title: String,
     val route: Screen,
     val icon: ImageVector,

@@ -16,7 +16,7 @@ import org.json.JSONArray
 
 /*
  * --------------------------------------------------------------------------
- * File: WellnessUtils.dart
+ * File: WellnessUtils.kt
  * Developer: <Jithin/KJose>
  * Created: 04/12/26
  * Copyright © 2026. All rights reserved.
@@ -32,8 +32,8 @@ object WellnessUtils {
             val jsonArray = JSONArray(jsonString)
             for (i in 0 until jsonArray.length()) {
                 val jsonObject = jsonArray.getJSONObject(i)
+                val id = jsonObject.getString("id")
                 val title = jsonObject.getString("title")
-                val route = jsonObject.getString("route")
                 val iconName = jsonObject.getString("icon")
                 val shortDescription = jsonObject.getString("shortDescription")
                 val longDescription = jsonObject.getString("longDescription")
@@ -50,21 +50,21 @@ object WellnessUtils {
                     else -> Icons.Default.Favorite
                 }
 
-
-                val screen = when (route) {
-                    "emotional" -> Screen.Emotional
-                    "occupational" -> Screen.Occupational
-                    "intellectual" -> Screen.Intellectual
-                    "environmental" -> Screen.Environmental
-                    "financial" -> Screen.Financial
-                    "physical" -> Screen.Physical
-                    "social" -> Screen.Social
-                    "spiritual" -> Screen.Spiritual
+                val screen = when (id.lowercase()) {
+                    "emotional" -> Screen.Emotional(id)
+                    "occupational" -> Screen.Occupational(id)
+                    "intellectual" -> Screen.Intellectual(id)
+                    "environmental" -> Screen.Environmental(id)
+                    "financial" -> Screen.Financial(id)
+                    "physical" -> Screen.Physical(id)
+                    "social" -> Screen.Social(id)
+                    "spiritual" -> Screen.Spiritual(id)
                     else -> Screen.Home
                 }
 
                 dimensions.add(
                     WellnessDimension(
+                        id = id,
                         title = title,
                         route = screen,
                         icon = icon,

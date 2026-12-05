@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,29 +18,13 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AttachMoney
-import androidx.compose.material.icons.filled.Eco
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FitnessCenter
-import androidx.compose.material.icons.filled.People
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.SelfImprovement
-import androidx.compose.material.icons.filled.Work
-import androidx.compose.material3.CardDefaults
-import android.content.Context
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
-import org.json.JSONArray
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -48,16 +33,18 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.jithin.brotestapp.core.ui.theme.BroTestAppTheme
 import com.jithin.brotestapp.features.wellness_dimensions.compose.EmotionalWellnessScreenView
 import com.jithin.brotestapp.features.wellness_dimensions.compose.EnvironmentalWellnessScreenView
@@ -70,20 +57,23 @@ import com.jithin.brotestapp.features.wellness_dimensions.compose.SpiritualWelln
 import com.jithin.brotestapp.features.wellness_dimensions.data.WellnessDimension
 
 class EightDWellnessHomeActivity : ComponentActivity() {
+    private val viewModel: EightDWellnessViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             BroTestAppTheme {
-                AppNavigation()
+                AppNavigation(viewModel = viewModel)
             }
         }
     }
 }
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(viewModel: EightDWellnessViewModel) {
     val navController = rememberNavController()
+    val dimensions by viewModel.dimensions.collectAsStateWithLifecycle()
 
     NavHost(
         navController = navController,
@@ -113,48 +103,65 @@ fun AppNavigation() {
     ) {
         composable<Screen.Home> {
             EightDWellnessHomeScreenView(
+                dimensions = dimensions,
                 onNavigate = { screen ->
-                    navController.navigate(screen)
+                    navController.navigate(route = screen)
                 }
             )
         }
-        composable<Screen.Emotional> {
+        composable<Screen.Emotional> { backStackEntry ->
+            val route = backStackEntry.toRoute<Screen.Emotional>()
             EmotionalWellnessScreenView(
+                id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Occupational> {
+        composable<Screen.Occupational> { backStackEntry ->
+            val route = backStackEntry.toRoute<Screen.Occupational>()
             OccupationalWellnessScreenView(
+                id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Intellectual> {
+        composable<Screen.Intellectual> { backStackEntry ->
+            val route = backStackEntry.toRoute<Screen.Intellectual>()
             IntellectualWellnessScreenView(
+                id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Environmental> {
+        composable<Screen.Environmental> { backStackEntry ->
+            val route = backStackEntry.toRoute<Screen.Environmental>()
             EnvironmentalWellnessScreenView(
+                id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Financial> {
+        composable<Screen.Financial> { backStackEntry ->
+            val route = backStackEntry.toRoute<Screen.Financial>()
             FinancialWellnessScreenView(
+                id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Physical> {
+        composable<Screen.Physical> { backStackEntry ->
+            val route = backStackEntry.toRoute<Screen.Physical>()
             PhysicalWellnessScreenView(
+                id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Social> {
+        composable<Screen.Social> { backStackEntry ->
+            val route = backStackEntry.toRoute<Screen.Social>()
             SocialWellnessScreenView(
+                id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable<Screen.Spiritual> {
+        composable<Screen.Spiritual> { backStackEntry ->
+            val route = backStackEntry.toRoute<Screen.Spiritual>()
             SpiritualWellnessScreenView(
+                id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
         }
@@ -164,14 +171,12 @@ fun AppNavigation() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EightDWellnessHomeScreenView(
+    dimensions: List<WellnessDimension>,
     modifier: Modifier = Modifier,
     onNavigate: (Screen) -> Unit = {}
 ) {
-    val context = LocalContext.current
-    val dimensions = remember { WellnessUtils.loadWellnessDimensionsFromAssets(context) }
-
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -271,6 +276,6 @@ fun WellnessDimensionCard(
 @Composable
 fun EightDWellnessHomeScreenViewPreview() {
     BroTestAppTheme {
-        EightDWellnessHomeScreenView()
+        EightDWellnessHomeScreenView(dimensions = emptyList())
     }
 }

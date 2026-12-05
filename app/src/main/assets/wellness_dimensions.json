@@ -1,5 +1,6 @@
 [
   {
+    "id": "emotional",
     "title": "Emotional",
     "route": "emotional",
     "icon": "favorite",
@@ -7,6 +8,7 @@
     "longDescription": "Emotional wellness involves coping effectively with life and creating satisfying relationships. Being aware of and accepting your feelings (both positive and negative), expressing emotions appropriately, having a positive attitude, and maintaining resilience during stressful times are key aspects of emotional well-being."
   },
   {
+    "id": "occupational",
     "title": "Occupational",
     "route": "occupational",
     "icon": "work",
@@ -14,6 +16,7 @@
     "longDescription": "Occupational wellness refers to personal satisfaction and enrichment derived from one’s work and professional activities. Finding fulfillment in your job, maintaining a healthy work-life balance, building positive relationships with colleagues, and aligning your work with your values, skills, and interests are essential components of occupational wellness."
   },
   {
+    "id": "intellectual",
     "title": "Intellectual",
     "route": "intellectual",
     "icon": "school",
@@ -21,6 +24,7 @@
     "longDescription": "Intellectual wellness is about recognizing creative abilities and finding ways to expand your knowledge and skills. Engaging in lifelong learning, staying curious, thinking critically, exploring new ideas, and challenging your mind through reading, hobbies, or creative pursuits help foster intellectual vitality."
   },
   {
+    "id": "environmental",
     "title": "Environmental",
     "route": "environmental",
     "icon": "eco",
@@ -28,6 +32,7 @@
     "longDescription": "Environmental wellness involves good health by occupying pleasant, stimulating environments that support well-being. Respecting your surroundings, recognizing the impact of the environment on your health, keeping your living and working spaces clean and organized, and promoting global environmental health (such as conservation and recycling) contribute to this dimension."
   },
   {
+    "id": "financial",
     "title": "Financial",
     "route": "financial",
     "icon": "attachmoney",
@@ -35,6 +40,7 @@
     "longDescription": "Financial wellness is satisfaction with current and future financial situations. Living within your means, managing money wisely, planning for the future through savings, investments, and budgeting, and reducing financial stress through responsible habits are key to achieving financial security and peace of mind."
   },
   {
+    "id": "social",
     "title": "Social",
     "route": "social",
     "icon": "people",
@@ -42,6 +48,7 @@
     "longDescription": "Social wellness is developing a sense of connection, belonging, and a well-developed support system. Building healthy, supportive relationships with family, friends, and the community, practicing effective communication, and contributing to the well-being of others help foster strong social bonds."
   },
   {
+    "id": "physical",
     "title": "Physical",
     "route": "physical",
     "icon": "fitnesscenter",
@@ -49,6 +56,7 @@
     "longDescription": "Physical wellness recognizes the need for regular physical activity, healthy nutrition, and adequate sleep. Taking care of your body through exercise, eating a balanced diet, getting enough rest, avoiding harmful habits, and seeking timely medical care are fundamental to physical health and vitality."
   },
   {
+    "id": "spiritual",
     "title": "Spiritual",
     "route": "spiritual",
     "icon": "selfimprovement",

@@ -8,26 +8,26 @@ sealed interface Screen {
     data object Home : Screen
 
     @Serializable
-    data object Emotional : Screen
+    data class Emotional(val id: String = "emotional") : Screen
 
     @Serializable
-    data object Occupational : Screen
+    data class Occupational(val id: String = "occupational") : Screen
 
     @Serializable
-    data object Intellectual : Screen
+    data class Intellectual(val id: String = "intellectual") : Screen
 
     @Serializable
-    data object Environmental : Screen
+    data class Environmental(val id: String = "environmental") : Screen
 
     @Serializable
-    data object Financial : Screen
+    data class Financial(val id: String = "financial") : Screen
 
     @Serializable
-    data object Physical : Screen
+    data class Physical(val id: String = "physical") : Screen
 
     @Serializable
-    data object Social : Screen
+    data class Social(val id: String = "social") : Screen
 
     @Serializable
-    data object Spiritual : Screen
+    data class Spiritual(val id: String = "spiritual") : Screen
 }
