@@ -44,25 +44,19 @@ fun EightDWellnessHomeScreenView(
 
     var currentRoute by rememberSaveable { mutableStateOf("home") }
 
-    val currentTitle = when (currentRoute) {
-        "home" -> "8Ds of Wellness"
-        "discover" -> "Discover"
-        "journal" -> "Journal"
-        "progress" -> "Progress"
-        else -> "8Ds of Wellness"
-    }
-
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    Text(
-                        text = currentTitle,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            )
+            if (currentRoute == "home") {
+                CenterAlignedTopAppBar(
+                    title = {
+                        Text(
+                            text = "8Ds of Wellness",
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                )
+            }
         },
         bottomBar = {
             EDWBottomBar(
