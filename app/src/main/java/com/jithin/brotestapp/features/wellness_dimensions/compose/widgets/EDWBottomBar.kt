@@ -7,17 +7,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.jithin.brotestapp.features.wellness_dimensions.EDWBottomNavigationRoute
 
 data class EDWBottomNavItem(
     val title: String,
     val icon: ImageVector,
-    val route: String
+    val route: EDWBottomNavigationRoute
 )
 
 @Composable
 fun EDWBottomBar(
     items: List<EDWBottomNavItem>,
-    currentRoute: String,
+    currentRoute: EDWBottomNavigationRoute,
     onItemClick: (EDWBottomNavItem) -> Unit,
     modifier: Modifier = Modifier
 ) {

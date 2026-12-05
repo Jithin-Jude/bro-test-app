@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -21,16 +22,37 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jithin.brotestapp.features.wellness_dimensions.EDWAppNavigationRoute
+import com.jithin.brotestapp.features.wellness_dimensions.EDWBottomNavigationRoute
 import com.jithin.brotestapp.features.wellness_dimensions.EightDWellnessViewModel
 import com.jithin.brotestapp.features.wellness_dimensions.compose.widgets.EDWBottomBar
 import com.jithin.brotestapp.features.wellness_dimensions.compose.widgets.EDWBottomNavItem
 import com.jithin.brotestapp.features.wellness_dimensions.compose.widgets.WellnessDimensionsGrid
 
 private val BOTTOM_NAV_ITEMS = listOf(
-    EDWBottomNavItem("Home", Icons.Default.Home, "home"),
-    EDWBottomNavItem("Discover", Icons.Default.Explore, "discover"),
-    EDWBottomNavItem("Journal", Icons.Default.Book, "journal"),
-    EDWBottomNavItem("Progress", Icons.Default.BarChart, "progress")
+    EDWBottomNavItem("Home", Icons.Default.Home, EDWBottomNavigationRoute.Home),
+    EDWBottomNavItem("Discover", Icons.Default.Explore, EDWBottomNavigationRoute.Discover),
+    EDWBottomNavItem("Journal", Icons.Default.Book, EDWBottomNavigationRoute.Journal),
+    EDWBottomNavItem("Progress", Icons.Default.BarChart, EDWBottomNavigationRoute.Progress)
+)
+
+// Custom saver for EDWBottomNavigationRoute since we are using rememberSaveable.
+private val EDWBottomNavigationRouteSaver: Saver<EDWBottomNavigationRoute, String> = Saver(
+    save = { route ->
+        when (route) {
+            is EDWBottomNavigationRoute.Home -> "home"
+            is EDWBottomNavigationRoute.Discover -> "discover"
+            is EDWBottomNavigationRoute.Journal -> "journal"
+            is EDWBottomNavigationRoute.Progress -> "progress"
+        }
+    },
+    restore = { value ->
+        when (value) {
+            "discover" -> EDWBottomNavigationRoute.Discover
+            "journal" -> EDWBottomNavigationRoute.Journal
+            "progress" -> EDWBottomNavigationRoute.Progress
+            else -> EDWBottomNavigationRoute.Home
+        }
+    }
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -42,12 +64,14 @@ fun EightDWellnessHomeScreenView(
 ) {
     val dimensions by viewModel.dimensions.collectAsStateWithLifecycle()
 
-    var currentRoute by rememberSaveable { mutableStateOf("home") }
+    var currentRoute by rememberSaveable(stateSaver = EDWBottomNavigationRouteSaver) {
+        mutableStateOf(EDWBottomNavigationRoute.Home)
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
-            if (currentRoute == "home") {
+            if (currentRoute is EDWBottomNavigationRoute.Home) {
                 CenterAlignedTopAppBar(
                     title = {
                         Text(
@@ -73,26 +97,26 @@ fun EightDWellnessHomeScreenView(
             .padding(innerPadding)
 
         when (currentRoute) {
-            "home" -> {
+            is EDWBottomNavigationRoute.Home -> {
                 WellnessDimensionsGrid(
                     dimensions = dimensions,
                     onDimensionClick = onNavigate,
                     modifier = contentModifier
                 )
             }
-            "discover" -> {
+            is EDWBottomNavigationRoute.Discover -> {
                 EDWPlaceholderScreen(
                     title = "Discover",
                     modifier = contentModifier
                 )
             }
-            "journal" -> {
+            is EDWBottomNavigationRoute.Journal -> {
                 EDWPlaceholderScreen(
                     title = "Journal",
                     modifier = contentModifier
                 )
             }
-            "progress" -> {
+            is EDWBottomNavigationRoute.Progress -> {
                 EDWPlaceholderScreen(
                     title = "Progress",
                     modifier = contentModifier
