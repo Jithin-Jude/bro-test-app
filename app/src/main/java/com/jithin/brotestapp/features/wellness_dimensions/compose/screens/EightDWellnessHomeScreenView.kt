@@ -26,6 +26,13 @@ import com.jithin.brotestapp.features.wellness_dimensions.compose.widgets.EDWBot
 import com.jithin.brotestapp.features.wellness_dimensions.compose.widgets.EDWBottomNavItem
 import com.jithin.brotestapp.features.wellness_dimensions.compose.widgets.WellnessDimensionsGrid
 
+private val BOTTOM_NAV_ITEMS = listOf(
+    EDWBottomNavItem("Home", Icons.Default.Home, "home"),
+    EDWBottomNavItem("Discover", Icons.Default.Explore, "discover"),
+    EDWBottomNavItem("Journal", Icons.Default.Book, "journal"),
+    EDWBottomNavItem("Progress", Icons.Default.BarChart, "progress")
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EightDWellnessHomeScreenView(
@@ -34,13 +41,6 @@ fun EightDWellnessHomeScreenView(
     onNavigate: (EDWAppRoute) -> Unit = {}
 ) {
     val dimensions by viewModel.dimensions.collectAsStateWithLifecycle()
-
-    val bottomNavItems = listOf(
-        EDWBottomNavItem("Home", Icons.Default.Home, "home"),
-        EDWBottomNavItem("Discover", Icons.Default.Explore, "discover"),
-        EDWBottomNavItem("Journal", Icons.Default.Book, "journal"),
-        EDWBottomNavItem("Progress", Icons.Default.BarChart, "progress")
-    )
 
     var currentRoute by rememberSaveable { mutableStateOf("home") }
 
@@ -66,7 +66,7 @@ fun EightDWellnessHomeScreenView(
         },
         bottomBar = {
             EDWBottomBar(
-                items = bottomNavItems,
+                items = BOTTOM_NAV_ITEMS,
                 currentRoute = currentRoute,
                 onItemClick = { item ->
                     currentRoute = item.route
