@@ -17,14 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.jithin.brotestapp.core.ui.theme.BroTestAppTheme
 import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.EightDWellnessHomeScreenView
-import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.EmotionalWellnessScreenView
-import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.EnvironmentalWellnessScreenView
-import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.FinancialWellnessScreenView
-import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.IntellectualWellnessScreenView
-import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.OccupationalWellnessScreenView
-import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.PhysicalWellnessScreenView
-import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.SocialWellnessScreenView
-import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.SpiritualWellnessScreenView
+import com.jithin.brotestapp.features.wellness_dimensions.compose.screens.WellnessDetailsScreenView
 
 class EightDWellnessHomeActivity : ComponentActivity() {
     private val viewModel: EightDWellnessViewModel by viewModels()
@@ -77,58 +70,9 @@ fun AppNavigation(viewModel: EightDWellnessViewModel) {
                 }
             )
         }
-        composable<EDWAppNavigationRoute.Emotional> { backStackEntry ->
-            val route = backStackEntry.toRoute<EDWAppNavigationRoute.Emotional>()
-            EmotionalWellnessScreenView(
-                id = route.id,
-                onBackClick = { navController.popBackStack() }
-            )
-        }
-        composable<EDWAppNavigationRoute.Occupational> { backStackEntry ->
-            val route = backStackEntry.toRoute<EDWAppNavigationRoute.Occupational>()
-            OccupationalWellnessScreenView(
-                id = route.id,
-                onBackClick = { navController.popBackStack() }
-            )
-        }
-        composable<EDWAppNavigationRoute.Intellectual> { backStackEntry ->
-            val route = backStackEntry.toRoute<EDWAppNavigationRoute.Intellectual>()
-            IntellectualWellnessScreenView(
-                id = route.id,
-                onBackClick = { navController.popBackStack() }
-            )
-        }
-        composable<EDWAppNavigationRoute.Environmental> { backStackEntry ->
-            val route = backStackEntry.toRoute<EDWAppNavigationRoute.Environmental>()
-            EnvironmentalWellnessScreenView(
-                id = route.id,
-                onBackClick = { navController.popBackStack() }
-            )
-        }
-        composable<EDWAppNavigationRoute.Financial> { backStackEntry ->
-            val route = backStackEntry.toRoute<EDWAppNavigationRoute.Financial>()
-            FinancialWellnessScreenView(
-                id = route.id,
-                onBackClick = { navController.popBackStack() }
-            )
-        }
-        composable<EDWAppNavigationRoute.Physical> { backStackEntry ->
-            val route = backStackEntry.toRoute<EDWAppNavigationRoute.Physical>()
-            PhysicalWellnessScreenView(
-                id = route.id,
-                onBackClick = { navController.popBackStack() }
-            )
-        }
-        composable<EDWAppNavigationRoute.Social> { backStackEntry ->
-            val route = backStackEntry.toRoute<EDWAppNavigationRoute.Social>()
-            SocialWellnessScreenView(
-                id = route.id,
-                onBackClick = { navController.popBackStack() }
-            )
-        }
-        composable<EDWAppNavigationRoute.Spiritual> { backStackEntry ->
-            val route = backStackEntry.toRoute<EDWAppNavigationRoute.Spiritual>()
-            SpiritualWellnessScreenView(
+        composable<EDWAppNavigationRoute.WellnessDetails> { backStackEntry ->
+            val route = backStackEntry.toRoute<EDWAppNavigationRoute.WellnessDetails>()
+            WellnessDetailsScreenView(
                 id = route.id,
                 onBackClick = { navController.popBackStack() }
             )

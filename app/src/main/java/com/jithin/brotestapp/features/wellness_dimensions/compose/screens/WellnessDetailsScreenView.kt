@@ -33,7 +33,7 @@ import com.jithin.brotestapp.features.wellness_dimensions.EightDWellnessViewMode
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EnvironmentalWellnessScreenView(
+fun WellnessDetailsScreenView(
     id: String,
     modifier: Modifier = Modifier,
     viewModel: EightDWellnessViewModel = viewModel(),
