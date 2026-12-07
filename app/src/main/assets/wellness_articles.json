@@ -1,42 +1,252 @@
 [
   {
-    "title": "Mastering Emotional Resilience in Daily Life",
+    "title": "Mayo Clinic Guide to Stress Relief",
     "subtitle": "Discover practical strategies to acknowledge feelings and navigate stress with grace.",
-    "link": "https://www.example.com/wellness/emotional-resilience"
+    "link": "https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/stress-relief/art-20044456"
   },
   {
-    "title": "Finding Meaning and Balance in Your Career",
-    "subtitle": "How to align professional goals with personal values to prevent burnout.",
-    "link": "https://www.example.com/wellness/occupational-balance"
+    "title": "Mindfulness Exercises by Mayo Clinic",
+    "subtitle": "How to center your mind and incorporate mindfulness into daily routines.",
+    "link": "https://www.mayoclinic.org/healthy-lifestyle/consumer-health/in-depth/mindfulness-exercises/art-20046356"
   },
   {
-    "title": "Cultivating Lifelong Curiosity and Intellectual Growth",
-    "subtitle": "Expand your creative horizons and keep your mind sharp through continuous learning.",
-    "link": "https://www.example.com/wellness/intellectual-growth"
-  },
-  {
-    "title": "Harmonizing Body and Mind Through Movement",
+    "title": "Fitness and Exercise Basics",
     "subtitle": "The science-backed benefits of regular physical activity on mood and longevity.",
-    "link": "https://www.example.com/wellness/physical-harmony"
+    "link": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/exercise/art-20048389"
   },
   {
-    "title": "Nurturing Deep Connections and Social Wellness",
-    "subtitle": "Building supportive relationships and effective communication in relationships.",
-    "link": "https://www.example.com/wellness/social-connections"
+    "title": "Adult Sleep Guidelines",
+    "subtitle": "Improve your sleep hygiene and wake up refreshed every morning.",
+    "link": "https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/sleep/art-20046037"
   },
   {
-    "title": "Creating a Peaceful Sanctuary: Environmental Wellness",
-    "subtitle": "How your surroundings impact mental clarity and ways to curate a calming space.",
-    "link": "https://www.example.com/wellness/environmental-sanctuary"
+    "title": "Nutrition and Healthy Eating Fundamentals",
+    "subtitle": "Essential dietary guidance for optimal physical well-being.",
+    "link": "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/basics/nutrition-basics/hlv-20049477"
   },
   {
-    "title": "Financial Mindfulness for Peace of Mind",
-    "subtitle": "Taking control of budgeting, saving, and reducing money-related anxiety.",
-    "link": "https://www.example.com/wellness/financial-mindfulness"
+    "title": "Healthy Aging Practices",
+    "subtitle": "Stay vibrant, active, and mentally sharp as you age gracefully.",
+    "link": "https://www.mayoclinic.org/healthy-lifestyle/healthy-aging/in-depth/aging/art-20046070"
   },
   {
-    "title": "Deepening Inner Peace Through Spiritual Reflection",
-    "subtitle": "Exploring personal values, meditation, and a sense of purpose beyond the material.",
-    "link": "https://www.example.com/wellness/spiritual-reflection"
+    "title": "Building Personal Resilience",
+    "subtitle": "Train your mind to bounce back from life's setbacks and challenges.",
+    "link": "https://www.mayoclinic.org/tests-procedures/resilience-training/about/pac-20394959"
+  },
+  {
+    "title": "Heart-Healthy Diet Recommendations",
+    "subtitle": "Protect your cardiovascular health with informed nutritional choices.",
+    "link": "https://www.mayoclinic.org/diseases-conditions/heart-disease/in-depth/heart-healthy-diet/art-20047702"
+  },
+  {
+    "title": "Understanding Meditation",
+    "subtitle": "A simple guide to starting a daily meditation and relaxation practice.",
+    "link": "https://www.mayoclinic.org/tests-procedures/meditation/in-depth/meditation/art-20045858"
+  },
+  {
+    "title": "Sustainable Weight Loss Strategies",
+    "subtitle": "Evidence-based tips for maintaining a healthy weight long-term.",
+    "link": "https://www.mayoclinic.org/healthy-lifestyle/weight-loss/in-depth/weight-loss/art-20047752"
+  },
+  {
+    "title": "Harvard Health: Understanding Stress",
+    "subtitle": "Insights from Harvard experts on how stress impacts the body and mind.",
+    "link": "https://www.health.harvard.edu/topics/stress"
+  },
+  {
+    "title": "Harvard Health: Sleep Science",
+    "subtitle": "Explore comprehensive research on sleep and its role in mental health.",
+    "link": "https://www.health.harvard.edu/topics/sleep"
+  },
+  {
+    "title": "Harvard Health: Nutrition Insights",
+    "subtitle": "Up-to-date dietary recommendations backed by medical research.",
+    "link": "https://www.health.harvard.edu/topics/nutrition"
+  },
+  {
+    "title": "Harvard Health: Exercising to Stay Healthy",
+    "subtitle": "Discover workout regimens tailored for longevity and cardiovascular fitness.",
+    "link": "https://www.health.harvard.edu/topics/exercising-to-stay-healthy"
+  },
+  {
+    "title": "Harvard Health: Brain Health & Cognition",
+    "subtitle": "Keep your memory and cognitive functions sharp across your lifespan.",
+    "link": "https://www.health.harvard.edu/topics/brain-health"
+  },
+  {
+    "title": "Harvard Health: Heart Health Protection",
+    "subtitle": "Medical guidelines for keeping your heart strong and healthy.",
+    "link": "https://www.health.harvard.edu/topics/heart-health"
+  },
+  {
+    "title": "Harvard Health: Mental Well-being",
+    "subtitle": "Navigating mood, anxiety, and emotional balance with expert advice.",
+    "link": "https://www.health.harvard.edu/topics/mental-health"
+  },
+  {
+    "title": "Harvard Health: Pain Management",
+    "subtitle": "Integrative approaches to managing chronic and acute pain.",
+    "link": "https://www.health.harvard.edu/topics/pain-management"
+  },
+  {
+    "title": "Harvard Health Blog: Staying Healthy",
+    "subtitle": "Daily wellness advice from leading medical professionals.",
+    "link": "https://www.health.harvard.edu/blog/staying-healthy-2019"
+  },
+  {
+    "title": "Harvard Health: Mindfulness Meditation",
+    "subtitle": "How mindfulness meditation eases anxiety and psychological distress.",
+    "link": "https://www.health.harvard.edu/blog/mindfulness-meditation-may-ease-anxiety-mental-stress-201401086967"
+  },
+  {
+    "title": "APA: Stress in America Research",
+    "subtitle": "Key findings on societal stress and coping mechanisms from psychologists.",
+    "link": "https://www.apa.org/news/press/releases/stress"
+  },
+  {
+    "title": "APA: Building Your Resilience",
+    "subtitle": "Roadmap to developing emotional strength in turbulent times.",
+    "link": "https://www.apa.org/topics/resilience"
+  },
+  {
+    "title": "APA: Sleep and Mental Health Connection",
+    "subtitle": "How restorative rest fuels emotional regulation and cognitive function.",
+    "link": "https://www.apa.org/topics/sleep/brings-health"
+  },
+  {
+    "title": "APA: The Power of Mindfulness",
+    "subtitle": "Psychological benefits of staying present and aware in everyday life.",
+    "link": "https://www.apa.org/topics/mindfulness"
+  },
+  {
+    "title": "APA: Managing Anxiety and Worry",
+    "subtitle": "Clinical strategies for overcoming excessive worry and panic.",
+    "link": "https://www.apa.org/topics/anxiety"
+  },
+  {
+    "title": "APA: Achieving Work-Life Balance",
+    "subtitle": "Fostering a healthy equilibrium between professional duties and personal life.",
+    "link": "https://www.apa.org/topics/workplace/balanced-workforce"
+  },
+  {
+    "title": "APA: Emotional Control and Anger Management",
+    "subtitle": "Healthy outlets and constructive ways to process frustration.",
+    "link": "https://www.apa.org/topics/anger"
+  },
+  {
+    "title": "APA: Cultivating Healthy Relationships",
+    "subtitle": "Building strong social support networks for long-term happiness.",
+    "link": "https://www.apa.org/topics/relationships"
+  },
+  {
+    "title": "APA: The Importance of Self-Care",
+    "subtitle": "Why prioritizing personal well-being is essential, not selfish.",
+    "link": "https://www.apa.org/topics/self-care"
+  },
+  {
+    "title": "APA: The Science of Gratitude",
+    "subtitle": "How expressing gratitude rewires the brain for positivity and joy.",
+    "link": "https://www.apa.org/topics/gratitude"
+  },
+  {
+    "title": "Cleveland Clinic: Anxiety Disorders Guide",
+    "subtitle": "Recognizing signs of anxiety and exploring professional treatment options.",
+    "link": "https://my.clevelandclinic.org/health/diseases/9536-anxiety-disorders"
+  },
+  {
+    "title": "Cleveland Clinic: Benefits of Walking",
+    "subtitle": "Simple steps to massive health improvements through daily walks.",
+    "link": "https://health.clevelandclinic.org/benefits-of-walking"
+  },
+  {
+    "title": "Cleveland Clinic: Immune-Boosting Foods",
+    "subtitle": "Dietary choices to strengthen your body's natural defense systems.",
+    "link": "https://health.clevelandclinic.org/eat-these-foods-to-boost-your-immune-system"
+  },
+  {
+    "title": "Cleveland Clinic: Coping with Burnout",
+    "subtitle": "Identify workplace fatigue and take actionable steps to recover.",
+    "link": "https://health.clevelandclinic.org/signs-of-burnout"
+  },
+  {
+    "title": "Cleveland Clinic: Benefits of Yoga",
+    "subtitle": "Enhance flexibility, strength, and inner calm through yoga practice.",
+    "link": "https://health.clevelandclinic.org/benefits-of-yoga"
+  },
+  {
+    "title": "Cleveland Clinic: Understanding Gut Health",
+    "subtitle": "How your microbiome affects digestion, immunity, and mood.",
+    "link": "https://health.clevelandclinic.org/gut-health"
+  },
+  {
+    "title": "Cleveland Clinic: Daily Hydration Guide",
+    "subtitle": "How much water your body truly needs every single day.",
+    "link": "https://health.clevelandclinic.org/how-much-water-should-you-drink-per-day"
+  },
+  {
+    "title": "Cleveland Clinic: Screen Time and Sleep",
+    "subtitle": "Why nighttime device use disrupts your circadian rhythm.",
+    "link": "https://health.clevelandclinic.org/put-the-phone-down-why-screens-before-bed-ruin-your-sleep"
+  },
+  {
+    "title": "Cleveland Clinic: Box Breathing Benefits",
+    "subtitle": "A powerful tactical breathing technique for instant stress relief.",
+    "link": "https://health.clevelandclinic.org/box-breathing-benefits"
+  },
+  {
+    "title": "Cleveland Clinic: Plant-Based Diets",
+    "subtitle": "Nutritional guide to adopting a healthy, plant-forward lifestyle.",
+    "link": "https://health.clevelandclinic.org/plant-based-diet"
+  },
+  {
+    "title": "NIH Emotional Wellness Toolkit",
+    "subtitle": "Resources from the National Institutes of Health for emotional vitality.",
+    "link": "https://www.nih.gov/health-information/emotional-wellness-toolkit"
+  },
+  {
+    "title": "NIH Physical Wellness Toolkit",
+    "subtitle": "Practical guides from NIH to enhance physical health and fitness.",
+    "link": "https://www.nih.gov/health-information/physical-wellness-toolkit"
+  },
+  {
+    "title": "CDC Mental Health Basics",
+    "subtitle": "Centers for Disease Control and Prevention guidelines on mental health.",
+    "link": "https://www.cdc.gov/mentalhealth/learn/index.htm"
+  },
+  {
+    "title": "CDC Physical Activity Guidelines",
+    "subtitle": "Recommended exercise benchmarks for adults and families.",
+    "link": "https://www.cdc.gov/physicalactivity/basics/index.htm"
+  },
+  {
+    "title": "WHO Healthy Diet Fact Sheet",
+    "subtitle": "World Health Organization recommendations for balanced nutrition.",
+    "link": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+  },
+  {
+    "title": "WHO Mental Health Action Plan",
+    "subtitle": "Global strategies for strengthening mental health awareness and care.",
+    "link": "https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-action"
+  },
+  {
+    "title": "Verywell Mind: Benefits of Meditation",
+    "subtitle": "How regular meditation rewires the brain and calms the nervous system.",
+    "link": "https://www.verywellmind.com/benefits-of-meditation-4138470"
+  },
+  {
+    "title": "Verywell Mind: The Power of Journaling",
+    "subtitle": "Expressive writing as a therapeutic tool for processing emotions.",
+    "link": "https://www.verywellmind.com/the-benefits-of-journaling-for-mental-health-5118844"
+  },
+  {
+    "title": "Healthline: Evidence-Based Weight Loss",
+    "subtitle": "Science-backed methods for healthy, sustainable weight management.",
+    "link": "https://www.healthline.com/nutrition/26-evidence-based-weight-loss-tips"
+  },
+  {
+    "title": "Healthline: Tips for Better Sleep",
+    "subtitle": "Actionable habits to transform your nighttime routine and sleep deeper.",
+    "link": "https://www.healthline.com/nutrition/17-tips-to-sleep-better"
   }
 ]
