@@ -2,8 +2,10 @@ package com.jithin.brotestapp.features.wellness_dimensions.compose.screens
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
-import com.jithin.brotestapp.features.wellness_dimensions.WellnessUtils
 import com.jithin.brotestapp.features.wellness_dimensions.data.WellnessArticle
+import com.jithin.brotestapp.features.wellness_dimensions.data.datasource.WellnessDataSourceImpl
+import com.jithin.brotestapp.features.wellness_dimensions.data.repository.WellnessRepositoryImpl
+import com.jithin.brotestapp.features.wellness_dimensions.domain.usecase.GetWellnessArticlesUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,7 +19,18 @@ import kotlinx.coroutines.flow.asStateFlow
  * --------------------------------------------------------------------------
  */
 
-class DiscoverScreenViewViewModel(application: Application) : AndroidViewModel(application) {
+class DiscoverScreenViewViewModel(
+    application: Application,
+    private val getWellnessArticlesUseCase: GetWellnessArticlesUseCase
+) : AndroidViewModel(application) {
+
+    constructor(application: Application) : this(
+        application = application,
+        getWellnessArticlesUseCase = GetWellnessArticlesUseCase(
+            WellnessRepositoryImpl(WellnessDataSourceImpl(application))
+        )
+    )
+
     private val _articles = MutableStateFlow<List<WellnessArticle>>(emptyList())
     val articles: StateFlow<List<WellnessArticle>> = _articles.asStateFlow()
 
@@ -26,6 +39,6 @@ class DiscoverScreenViewViewModel(application: Application) : AndroidViewModel(a
     }
 
     private fun loadArticles() {
-        _articles.value = WellnessUtils.loadWellnessArticlesFromAssets(getApplication())
+        _articles.value = getWellnessArticlesUseCase()
     }
 }
