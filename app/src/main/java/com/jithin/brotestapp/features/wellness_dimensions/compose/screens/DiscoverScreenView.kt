@@ -13,12 +13,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.jithin.brotestapp.features.wellness_dimensions.WellnessUtils
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jithin.brotestapp.features.wellness_dimensions.compose.widgets.WellnessArticleCard
 
 /*
@@ -32,10 +33,11 @@ import com.jithin.brotestapp.features.wellness_dimensions.compose.widgets.Wellne
 
 @Composable
 fun DiscoverScreenView(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: DiscoverScreenViewViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    val articles = remember { WellnessUtils.loadWellnessArticlesFromAssets(context) }
+    val articles by viewModel.articles.collectAsStateWithLifecycle()
 
     LazyColumn(
         modifier = modifier
