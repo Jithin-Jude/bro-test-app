@@ -19,7 +19,7 @@ fun WellnessDimensionsGrid(
     modifier: Modifier = Modifier
 ) {
     LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
+        columns = GridCells.Adaptive(minSize = 170.dp),
         modifier = modifier
             .fillMaxSize()
             .padding(16.dp),
