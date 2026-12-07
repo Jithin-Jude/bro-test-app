@@ -67,6 +67,7 @@ fun AppNavigation(viewModel: EightDWellnessViewModel) {
     ) {
         composable<EDWAppNavigationRoute.Home> {
             EightDWellnessHomeScreenView(
+                viewModel = viewModel,
                 onNavigate = { screen ->
                     navController.navigate(route = screen)
                 }
@@ -75,6 +76,7 @@ fun AppNavigation(viewModel: EightDWellnessViewModel) {
         composable<EDWAppNavigationRoute.WellnessDetails> { backStackEntry ->
             val route = backStackEntry.toRoute<EDWAppNavigationRoute.WellnessDetails>()
             WellnessDetailsScreenView(
+                viewModel = viewModel,
                 id = route.id,
                 onBackClick = { navController.popBackStack() }
             )
