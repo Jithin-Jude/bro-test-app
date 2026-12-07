@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Work
 import com.jithin.brotestapp.features.wellness_dimensions.data.LearnItem
 import com.jithin.brotestapp.features.wellness_dimensions.data.PracticeItem
+import com.jithin.brotestapp.features.wellness_dimensions.data.WellnessArticle
 import com.jithin.brotestapp.features.wellness_dimensions.data.WellnessDimension
 import org.json.JSONArray
 
@@ -107,5 +108,26 @@ object WellnessUtils {
             e.printStackTrace()
         }
         return dimensions
+    }
+
+    fun loadWellnessArticlesFromAssets(context: Context): List<WellnessArticle> {
+        val articles = mutableListOf<WellnessArticle>()
+        try {
+            val jsonString = context.assets.open("wellness_articles.json").bufferedReader().use { it.readText() }
+            val jsonArray = JSONArray(jsonString)
+            for (i in 0 until jsonArray.length()) {
+                val jsonObject = jsonArray.getJSONObject(i)
+                articles.add(
+                    WellnessArticle(
+                        title = jsonObject.getString("title"),
+                        subtitle = jsonObject.getString("subtitle"),
+                        link = jsonObject.getString("link")
+                    )
+                )
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return articles
     }
 }

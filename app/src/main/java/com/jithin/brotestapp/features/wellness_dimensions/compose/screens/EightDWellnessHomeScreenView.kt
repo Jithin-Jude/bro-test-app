@@ -150,8 +150,7 @@ fun EightDWellnessHomeScreenView(
                     )
                 }
                 is EDWBottomNavigationRoute.Discover -> {
-                    EDWPlaceholderScreen(
-                        title = "Discover",
+                    DiscoverScreenView(
                         modifier = contentModifier
                     )
                 }
